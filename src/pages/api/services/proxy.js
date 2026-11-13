@@ -43,6 +43,9 @@ function getSafeSegments(rawSegments, allowedSegments) {
 }
 
 async function handler(req, res) {
+  res.setHeader("Content-Security-Policy", "sandbox; default-src 'none'");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+
   try {
     const { service, group, index } = req.query;
     const serviceWidget = await getServiceWidget(group, service, index);

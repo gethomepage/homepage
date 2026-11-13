@@ -5,6 +5,8 @@ description: Learn about proxy handlers in Homepage, and how to securely fetch d
 
 Homepage includes a set of built-in proxy handlers that can be used to fetch data from an API. We will go over how to use these proxy handlers and briefly cover how to create your own.
 
+All service widget proxy responses include a sandboxed Content Security Policy and `X-Content-Type-Options: nosniff`. A custom handler can set the response type its widget needs, but a proxy response opened as a page cannot run scripts on the Homepage origin.
+
 Service widget proxy responses use JSON for widget data. Custom handlers should set the response `Content-Type` to match the data they return, instead of copying the upstream response type. For raw upstream errors use `text/plain`.
 
 ## Available Proxy Handlers
