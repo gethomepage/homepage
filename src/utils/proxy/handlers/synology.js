@@ -155,17 +155,17 @@ export default async function synologyProxyHandler(req, res) {
     maxVersion,
     ...serviceWidget,
   });
-  let [status, contentType, data] = await httpProxy(url);
+  let [status, , data] = await httpProxy(url);
   if (status !== 200) {
     logger.debug("Error %d calling url %s", status, url);
-    if (contentType) res.setHeader("Content-Type", contentType);
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
     return res.status(status).send(data);
   }
 
   let json = asJson(data);
   if (json?.success !== true) {
     logger.debug(`Attempting login to ${serviceWidget.type}`);
-    [status, contentType, data] = await handleUnsuccessfulResponse(serviceWidget, url, service);
+    [status, , data] = await handleUnsuccessfulResponse(serviceWidget, url, service);
     json = asJson(data);
   }
 
@@ -173,6 +173,6 @@ export default async function synologyProxyHandler(req, res) {
     data = toError(url, json);
     status = 500;
   }
-  if (contentType) res.setHeader("Content-Type", contentType);
+  res.setHeader("Content-Type", "application/json");
   return res.status(status).send(data);
 }

@@ -23,12 +23,11 @@ export default async function calendarProxyHandler(req, res) {
           "User-Agent": `gethomepage/${process.env.NEXT_PUBLIC_VERSION || "dev"}`,
         };
       }
-      const [status, contentType, data] = await httpProxy(integration.url, options);
-
-      if (contentType) res.setHeader("Content-Type", contentType);
+      const [status, , data] = await httpProxy(integration.url, options);
 
       if (status !== 200) {
         logger.debug(`HTTP ${status} retrieving data from integration URL ${integration.url} : ${data}`);
+        res.setHeader("Content-Type", "text/plain; charset=utf-8");
         return res.status(status).send(data);
       }
 

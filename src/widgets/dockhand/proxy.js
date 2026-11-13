@@ -43,7 +43,7 @@ export default async function dockhandProxyHandler(req, res) {
     headers.Authorization = `Bearer ${widget.key}`;
   }
 
-  let [status, contentType, data] = await httpProxy(url, {
+  let [status, , data] = await httpProxy(url, {
     method: req.method,
     headers,
   });
@@ -52,7 +52,7 @@ export default async function dockhandProxyHandler(req, res) {
   if (status === 401 && !widget.key) {
     const loggedIn = await login(widget);
     if (loggedIn) {
-      [status, contentType, data] = await httpProxy(url, {
+      [status, , data] = await httpProxy(url, {
         method: req.method,
       });
     }
@@ -71,6 +71,6 @@ export default async function dockhandProxyHandler(req, res) {
     });
   }
 
-  if (contentType) res.setHeader("Content-Type", contentType);
+  res.setHeader("Content-Type", "application/json");
   return res.status(status).send(resultData);
 }

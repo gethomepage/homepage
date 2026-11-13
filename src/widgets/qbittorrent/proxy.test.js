@@ -98,6 +98,7 @@ describe("widgets/qbittorrent/proxy", () => {
     expect(httpProxy.mock.calls[0][0].toString()).toBe("http://qb/api/v2/torrents/info");
     expect(httpProxy.mock.calls[0][1].headers.Authorization).toBe("Bearer abc123");
     expect(res.statusCode).toBe(403);
+    expect(res.headers["Content-Type"]).toBe("text/plain; charset=utf-8");
     expect(res.body).toEqual(Buffer.from("nope"));
   });
 });

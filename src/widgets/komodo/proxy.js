@@ -25,7 +25,7 @@ export default async function komodoProxyHandler(req, res) {
         "X-API-Key": `${widget.key}`,
         "X-API-Secret": `${widget.secret}`,
       };
-      const [status, contentType, data] = await httpProxy(url, {
+      const [status, , data] = await httpProxy(url, {
         method: "POST",
         body: JSON.stringify(widgets[widget.type].mappings?.[endpoint]?.body || {}),
         headers,
@@ -46,7 +46,7 @@ export default async function komodoProxyHandler(req, res) {
         }
       }
 
-      if (contentType) res.setHeader("Content-Type", contentType);
+      res.setHeader("Content-Type", status === 200 ? "application/json" : "text/plain; charset=utf-8");
       return res.status(status).send(resultData);
     }
   }

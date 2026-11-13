@@ -5,6 +5,8 @@ description: Learn about proxy handlers in Homepage, and how to securely fetch d
 
 Homepage includes a set of built-in proxy handlers that can be used to fetch data from an API. We will go over how to use these proxy handlers and briefly cover how to create your own.
 
+Service widget proxy responses use JSON for widget data. Custom handlers should set the response `Content-Type` to match the data they return, instead of copying the upstream response type. For raw upstream errors use `text/plain`.
+
 ## Available Proxy Handlers
 
 Homepage comes with a few built-in proxy handlers that can be used to fetch data from an API. These handlers are located in the `utils/proxy/handlers` directory.
@@ -194,8 +196,9 @@ const logger = createLogger("customProxyHandler");
 export default async function customProxyHandler(req, res, map) {
   const { url } = req.query;
 
-  const [status, contentType, data] = await httpProxy(url);
+  const [status, , data] = await httpProxy(url);
 
+  res.setHeader("Content-Type", status === 200 ? "application/json" : "text/plain; charset=utf-8");
   return res.status(status).send(data);
 }
 ```

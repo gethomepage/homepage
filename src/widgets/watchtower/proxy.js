@@ -24,7 +24,7 @@ export default async function watchtowerProxyHandler(req, res) {
 
   const url = new URL(formatApiCall(widgets[widget.type].api, { endpoint, ...widget }));
 
-  const [status, contentType, data] = await httpProxy(url, {
+  const [status, , data] = await httpProxy(url, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${widget.key}`,
@@ -49,6 +49,5 @@ export default async function watchtowerProxyHandler(req, res) {
       jsonRes[key] = value;
     });
 
-  if (contentType) res.setHeader("Content-Type", contentType);
   return res.status(status).send(jsonRes);
 }
