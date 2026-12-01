@@ -8,7 +8,7 @@ import useWidgetAPI from "utils/proxy/use-widget-api";
 import withWidgetFields from "utils/widget-fields";
 const DEFAULT_FIELDS = ["leech", "download", "seed", "upload"];
 
-export default function Component({ service : configuredService }) {
+export default function Component({ service: configuredService }) {
   const { t } = useTranslation();
   const service = withWidgetFields(configuredService, DEFAULT_FIELDS);
   const { widget } = service;
