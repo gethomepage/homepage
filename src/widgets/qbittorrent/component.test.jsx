@@ -61,7 +61,7 @@ describe("widgets/qbittorrent/component", () => {
     expect(screen.getAllByTestId("queue-entry").map((el) => el.textContent)).toEqual(["B"]);
   });
 
-    it("computes leech/seed/complete counts", () => {
+  it("computes leech/seed/complete counts", () => {
     useWidgetAPI.mockReturnValue({
       data: [
         { name: "A", dlspeed: 10, upspeed: 1, progress: 1, state: "uploading" },
