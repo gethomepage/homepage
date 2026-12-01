@@ -23,6 +23,7 @@ export default function Component({ service }) {
         <Block label="qbittorrent.download" />
         <Block label="qbittorrent.seed" />
         <Block label="qbittorrent.upload" />
+        <Block label="qbittorrent.complete" />
       </Container>
     );
   }
@@ -30,7 +31,9 @@ export default function Component({ service }) {
   let rateDl = 0;
   let rateUl = 0;
   let completed = 0;
+  let seeded = 0;
   const leechTorrents = [];
+  const seedingStates = ["uploading", "stalledUP", "forcedUP"];
 
   for (let i = 0; i < torrentData.length; i += 1) {
     const torrent = torrentData[i];
@@ -39,6 +42,7 @@ export default function Component({ service }) {
     if (torrent.progress === 1) {
       completed += 1;
     }
+    if (seedingStates.some((s) => s === torrent.state)) seeded += 1;
     if (torrent.state.includes("DL") || torrent.state === "downloading") {
       leechTorrents.push(torrent);
     }
@@ -73,12 +77,13 @@ export default function Component({ service }) {
           value={t("common.bibyterate", { value: rateDl, decimals: 1 })}
           highlightValue={rateDl}
         />
-        <Block label="qbittorrent.seed" value={t("common.number", { value: completed })} />
+        <Block label="qbittorrent.seed" value={t("common.number", { value: seeded })} />
         <Block
           label="qbittorrent.upload"
           value={t("common.bibyterate", { value: rateUl, decimals: 1 })}
           highlightValue={rateUl}
         />
+        <Block label="qbittorrent.complete" value={t("common.number", { value: completed })} />
       </Container>
       {widget?.enableLeechProgress &&
         leechTorrents.map((queueEntry) => (
