@@ -53,7 +53,7 @@
     "@tailwindcss/postcss": "^4.3.3",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.0",
-    "@vitest/coverage-v8": "^4.1.10",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^9.25.1",
     "eslint-config-next": "^16.4.3",
     "eslint-config-prettier": "^10.1.8",
@@ -64,7 +64,7 @@
     "tailwind-scrollbar": "^4.0.2",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",
-    "vitest": "^4.1.11"
+    "vitest": "^5.1.2"
   },
   "optionalDependencies": {
     "osx-temperature-sensor": "^1.0.8"
