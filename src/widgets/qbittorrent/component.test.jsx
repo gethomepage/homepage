@@ -44,12 +44,12 @@ describe("widgets/qbittorrent/component", () => {
       error: undefined,
     });
 
-    const service = { 
-      widget: { 
-        type: "qbittorrent", 
-        enableLeechProgress: true, 
-        fields: ["leech", "download", "seed", "upload"], 
-      }, 
+    const service = {
+      widget: {
+        type: "qbittorrent",
+        enableLeechProgress: true,
+        fields: ["leech", "download", "seed", "upload"],
+      },
     };
     const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
 
@@ -71,11 +71,11 @@ describe("widgets/qbittorrent/component", () => {
       error: undefined,
     });
 
-    const service = { 
-      widget: { 
-        type: "qbittorrent", 
-        fields: ["leech", "seed", "complete"], 
-      }, 
+    const service = {
+      widget: {
+        type: "qbittorrent",
+        fields: ["leech", "seed", "complete"],
+      },
     };
     const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
 
