@@ -44,7 +44,7 @@ describe("widgets/qbittorrent/component", () => {
       error: undefined,
     });
 
-    const service = { widget: { type: "qbittorrent", enableLeechProgress: true } };
+    const service = { widget: { type: "qbittorrent", enableLeechProgress: true, fields: ["leech", "download", "seed", "upload", "complete"] } };
     const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
 
     expectBlockValue(container, "qbittorrent.leech", 1);
