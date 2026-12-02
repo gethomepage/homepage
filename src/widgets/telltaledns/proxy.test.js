@@ -173,4 +173,14 @@ describe("widgets/telltaledns/proxy", () => {
     expect(res.statusCode).toBe(502);
     expect(res.body.error.message).toBe("Telltale answered HTTP 503");
   });
+  it("treats a non-200 success code as a failure rather than passing it through", async () => {
+    getServiceWidget.mockResolvedValue({ type: "telltaledns", url: "http://dns1:8053", key: "tt_abc" });
+    httpProxy.mockResolvedValue([204, "application/json", Buffer.alloc(0)]);
+
+    const res = createRes();
+    await telltalednsProxyHandler(createReq(), res);
+
+    expect(res.statusCode).toBe(502);
+    expect(res.body.error.message).toBe("Telltale answered HTTP 204");
+  });
 });
