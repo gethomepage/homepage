@@ -60,7 +60,6 @@ export default function Component({ service: configuredService }) {
 
     if (SEEDING_STATES.includes(torrent.state)) seeded += 1;
     if (LEECHING_STATES.includes(torrent.state)) leechTorrents.push(torrent);
-
   }
 
   const leech = torrentData.length - completed;
