@@ -269,7 +269,7 @@
     "qui": {
         "leech": "Leech",
         "download": "Download",
-        "seed": "Seed",
+        "seed": "Verteilen",
         "upload": "Upload",
         "total": "Gesamt",
         "errored": "Fehlerhaft",
@@ -298,7 +298,7 @@
         "download": "Download",
         "upload": "Upload",
         "leech": "Leech",
-        "seed": "Seed"
+        "seed": "Verteilen"
     },
     "sonarr": {
         "wanted": "Gesucht",
