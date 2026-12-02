@@ -8,7 +8,7 @@ import useWidgetAPI from "utils/proxy/use-widget-api";
 import withWidgetFields from "utils/widget-fields";
 const DEFAULT_FIELDS = ["leech", "download", "seed", "upload"];
 const SEEDING_STATES = ["uploading", "stalledUP", "forcedUP"];
-const LEECHING_STATES = [ 
+const LEECHING_STATES = [
   // Listed by priority for sorting the queue
   "downloading",
   "forcedDL",
