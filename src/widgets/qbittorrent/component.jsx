@@ -7,6 +7,7 @@ import QueueEntry from "../../components/widgets/queue/queueEntry";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 import withWidgetFields from "utils/widget-fields";
 const DEFAULT_FIELDS = ["leech", "download", "seed", "upload"];
+const SEEDING_STATES = ["uploading", "stalledUP", "forcedUP"];
 
 export default function Component({ service: configuredService }) {
   const { t } = useTranslation();
@@ -36,7 +37,6 @@ export default function Component({ service: configuredService }) {
   let completed = 0;
   let seeded = 0;
   const leechTorrents = [];
-  const seedingStates = ["uploading", "stalledUP", "forcedUP"];
 
   for (let i = 0; i < torrentData.length; i += 1) {
     const torrent = torrentData[i];
@@ -45,7 +45,7 @@ export default function Component({ service: configuredService }) {
     if (torrent.progress === 1) {
       completed += 1;
     }
-    if (seedingStates.some((s) => s === torrent.state)) seeded += 1;
+    if (SEEDING_STATES.includes(torrent.state)) seeded += 1;
     if (torrent.state.includes("DL") || torrent.state === "downloading") {
       leechTorrents.push(torrent);
     }
