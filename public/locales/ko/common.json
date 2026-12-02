@@ -263,7 +263,8 @@
         "download": "다운로드",
         "upload": "업로드",
         "leech": "리치",
-        "seed": "시드"
+        "seed": "시드",
+        "complete": "Complete"
     },
     "qui": {
         "leech": "Leech",

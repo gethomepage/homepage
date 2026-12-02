@@ -263,7 +263,8 @@
         "download": "下載速率",
         "upload": "上傳速率",
         "leech": "未完成下載",
-        "seed": "已完成下載"
+        "seed": "已完成下載",
+        "complete": "Complete"
     },
     "qui": {
         "leech": "Leech",

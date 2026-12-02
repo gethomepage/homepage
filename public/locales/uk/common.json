@@ -263,7 +263,8 @@
         "download": "Завантажити",
         "upload": "Вивантаж.",
         "leech": "Ліч",
-        "seed": "Сід"
+        "seed": "Сід",
+        "complete": "Complete"
     },
     "qui": {
         "leech": "Leech",
