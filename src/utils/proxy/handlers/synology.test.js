@@ -138,7 +138,7 @@ describe("utils/proxy/handlers/synology", () => {
     expect(httpProxy.mock.calls[2][0]).toContain("/webapi/entry.cgi?api=SYNO.DownloadStation2.Task");
   });
 
-  it("returns non-200 proxy responses as-is (with content-type)", async () => {
+  it("returns non-200 proxy responses as plain text", async () => {
     getServiceWidget.mockResolvedValue({ type: "synology", url: "http://nas", username: "u", password: "p" });
 
     httpProxy
@@ -147,14 +147,14 @@ describe("utils/proxy/handlers/synology", () => {
         "application/json",
         Buffer.from(JSON.stringify({ data: { "SYNO.DownloadStation2.Task": { path: "entry.cgi", maxVersion: 2 } } })),
       ])
-      .mockResolvedValueOnce([503, "text/plain", Buffer.from("nope")]);
+      .mockResolvedValueOnce([503, "text/html", Buffer.from("nope")]);
 
     const req = { query: { group: "g", service: "svc", endpoint: "download", index: "0" } };
     const res = createMockRes();
 
     await synologyProxyHandler(req, res);
 
-    expect(res.headers["Content-Type"]).toBe("text/plain");
+    expect(res.headers["Content-Type"]).toBe("text/plain; charset=utf-8");
     expect(res.statusCode).toBe(503);
     expect(res.body).toEqual(Buffer.from("nope"));
   });

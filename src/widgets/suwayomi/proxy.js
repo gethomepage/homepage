@@ -146,7 +146,7 @@ export default async function suwayomiProxyHandler(req, res) {
     headers.Authorization = `Basic ${Buffer.from(`${widget.username}:${widget.password}`).toString("base64")}`;
   }
 
-  const [status, contentType, data] = await httpProxy(url, {
+  const [status, , data] = await httpProxy(url, {
     method: "POST",
     body,
     headers,
@@ -170,6 +170,6 @@ export default async function suwayomiProxyHandler(req, res) {
 
   const returnData = extractCounts(JSON.parse(data), widget.fields);
 
-  if (contentType) res.setHeader("Content-Type", contentType);
+  res.setHeader("Content-Type", "application/json");
   return res.status(status).send(returnData);
 }

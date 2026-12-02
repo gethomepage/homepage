@@ -9,7 +9,7 @@ Authenticate using the WebUI username and password or the API Key `(qBittorrent 
 
 API Key is located in `Options > WebUI > Authentication > API Key`.
 
-Allowed fields: `["leech", "download", "seed", "upload"]`.
+Allowed fields: `["leech", "download", "seed", "upload", "complete"]` (maximum of 4).
 
 ```yaml
 widget:

@@ -5,6 +5,8 @@ description: Learn about proxy handlers in Homepage, and how to securely fetch d
 
 Homepage includes a set of built-in proxy handlers that can be used to fetch data from an API. We will go over how to use these proxy handlers and briefly cover how to create your own.
 
+All service widget proxy responses include a sandboxed Content Security Policy and `X-Content-Type-Options: nosniff`. Homepage's widget fetcher parses proxy responses as JSON. Custom handlers should return JSON for both widget data and errors, even when the upstream sends another format.
+
 ## Available Proxy Handlers
 
 Homepage comes with a few built-in proxy handlers that can be used to fetch data from an API. These handlers are located in the `utils/proxy/handlers` directory.
@@ -186,17 +188,23 @@ The proxy handler function should return a promise that resolves to the API resp
 Here is an example of a simple proxy handler that fetches data from an API and passes it to the widget:
 
 ```js
-import createLogger from "utils/logger";
+import getServiceWidget from "utils/config/service-helpers";
 import { httpProxy } from "utils/proxy/http";
 
-const logger = createLogger("customProxyHandler");
-
 export default async function customProxyHandler(req, res, map) {
-  const { url } = req.query;
+  const { group, service, index } = req.query;
+  const widget = await getServiceWidget(group, service, index);
+  if (!widget?.url) return res.status(400).json({ error: "Missing service URL" });
 
-  const [status, contentType, data] = await httpProxy(url);
+  const [status, , data] = await httpProxy(widget.url);
+  if (status === 204 || status === 304) return res.status(status).end();
+  if (status !== 200) return res.status(status).json({ error: { message: "HTTP Error" } });
 
-  return res.status(status).send(data);
+  try {
+    return res.status(200).json(JSON.parse(data.toString()));
+  } catch {
+    return res.status(502).json({ error: "Invalid JSON from service" });
+  }
 }
 ```
 

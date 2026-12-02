@@ -16,7 +16,7 @@ async function login(widget) {
     body: loginBody,
   };
 
-  const [status, contentType, data] = await httpProxy(loginUrl, loginParams);
+  const [status, , data] = await httpProxy(loginUrl, loginParams);
   return [status, data];
 }
 
@@ -39,7 +39,7 @@ export default async function qbittorrentProxyHandler(req, res) {
   const params = { method: "GET", headers: {} };
   if (widget.key) params.headers.Authorization = `Bearer ${widget.key}`;
 
-  let [status, contentType, data] = await httpProxy(url, params);
+  let [status, , data] = await httpProxy(url, params);
   if (status === 403 && !widget.key) {
     [status, data] = await login(widget);
 
@@ -55,13 +55,13 @@ export default async function qbittorrentProxyHandler(req, res) {
 
     // refresh the cookie header from the jar, otherwise the retry reuses the stale session cookie
     setCookieHeader(url, params, { overwrite: true });
-    [status, contentType, data] = await httpProxy(url, params);
+    [status, , data] = await httpProxy(url, params);
   }
 
   if (status !== 200) {
     logger.error("HTTP %d getting data from qBittorrent.  Data: %s", status, data);
   }
 
-  if (contentType) res.setHeader("Content-Type", contentType);
+  res.setHeader("Content-Type", status === 200 ? "application/json" : "text/plain; charset=utf-8");
   return res.status(status).send(data);
 }

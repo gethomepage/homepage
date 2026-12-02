@@ -72,7 +72,7 @@ describe("widgets/calendar/proxy", () => {
     expect(httpProxy).toHaveBeenCalledWith("https://example.com/outlook.ics", {
       headers: { "User-Agent": "gethomepage/1.2.3" },
     });
-    expect(res.setHeader).toHaveBeenCalledWith("Content-Type", "text/calendar");
+    expect(res.setHeader).not.toHaveBeenCalledWith("Content-Type", "text/calendar");
     expect(res.statusCode).toBe(200);
     expect(res.body).toEqual({ data: "CAL" });
   });
@@ -82,7 +82,7 @@ describe("widgets/calendar/proxy", () => {
       integrations: [{ name: "foo", url: "https://example.com/foo.ics" }],
     });
 
-    httpProxy.mockResolvedValueOnce([503, "text/plain", Buffer.from("nope")]);
+    httpProxy.mockResolvedValueOnce([503, "text/html", Buffer.from("nope")]);
 
     const req = { query: { group: "g", service: "svc", endpoint: "foo", index: "0" } };
     const res = createMockRes();
@@ -90,6 +90,7 @@ describe("widgets/calendar/proxy", () => {
     await calendarProxyHandler(req, res);
 
     expect(res.statusCode).toBe(503);
+    expect(res.headers["Content-Type"]).toBe("text/plain; charset=utf-8");
     expect(res.body).toEqual(Buffer.from("nope"));
   });
 });

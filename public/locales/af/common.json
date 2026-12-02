@@ -263,7 +263,8 @@
         "download": "Aflaai",
         "upload": "Laai Op",
         "leech": "Seier",
-        "seed": "Vul"
+        "seed": "Vul",
+        "complete": "Complete"
     },
     "qui": {
         "leech": "Leech",

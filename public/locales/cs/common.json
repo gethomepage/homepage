@@ -22,7 +22,7 @@
     },
     "auth": {
         "signout": "Odhlásit se",
-        "loginRequired": "Login Required",
+        "loginRequired": "Vyžadováno Přihlášení",
         "loginDescription": "Login to view your dashboard.",
         "signIn": "Sign in",
         "password": "Password",
@@ -263,7 +263,8 @@
         "download": "Stahování",
         "upload": "Nahrávání",
         "leech": "Leechované",
-        "seed": "Seedované"
+        "seed": "Seedované",
+        "complete": "Complete"
     },
     "qui": {
         "leech": "Leechované",

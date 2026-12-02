@@ -49,7 +49,7 @@ export default async function genericProxyHandler(req, res, map) {
         }
       }
 
-      const [status, contentType, data, responseHeaders] = await httpProxy(url, params);
+      const [status, , data, responseHeaders] = await httpProxy(url, params);
 
       let resultData = data;
 
@@ -65,8 +65,6 @@ export default async function genericProxyHandler(req, res, map) {
         }
         if (map) resultData = map(resultData, responseHeaders);
       }
-
-      if (contentType) res.setHeader("Content-Type", contentType);
 
       if (status === 204 || status === 304) {
         return res.status(status).end();
@@ -90,6 +88,7 @@ export default async function genericProxyHandler(req, res, map) {
         });
       }
 
+      res.setHeader("Content-Type", "application/json");
       return res.status(status).send(resultData);
     }
   }

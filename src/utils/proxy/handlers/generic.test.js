@@ -269,4 +269,18 @@ describe("utils/proxy/handlers/generic", () => {
     expect(res.statusCode).toBe(200);
     expect(res.body).toEqual({ total: "42" });
   });
+
+  it("serves a JSON buffer as JSON even when upstream labels it HTML", async () => {
+    getServiceWidget.mockResolvedValue({ type: "testservice", url: "http://example" });
+    const body = Buffer.from('{"message":"<script>alert(1)</script>"}');
+    httpProxy.mockResolvedValueOnce([200, "text/html", body]);
+
+    const req = { method: "GET", query: { group: "g", service: "svc", endpoint: "api", index: "0" } };
+    const res = createMockRes();
+
+    await genericProxyHandler(req, res);
+
+    expect(res.headers["Content-Type"]).toBe("application/json");
+    expect(res.body).toEqual(body);
+  });
 });

@@ -263,7 +263,8 @@
         "download": "Descarregar",
         "upload": "Envio de Dados",
         "leech": "Fuga",
-        "seed": "Semear"
+        "seed": "Semear",
+        "complete": "Complete"
     },
     "qui": {
         "leech": "Fuga",

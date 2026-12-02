@@ -23,7 +23,7 @@ async function login(widget) {
     });
   }
 
-  const [status, contentType, data] = await httpProxy(loginUrl, loginParams);
+  const [status, , data] = await httpProxy(loginUrl, loginParams);
   return [status, data];
 }
 
@@ -45,7 +45,7 @@ export default async function floodProxyHandler(req, res) {
   const url = new URL(formatApiCall("{url}/api/{endpoint}", { endpoint, ...widget }));
   const params = { method: "GET", headers: {} };
 
-  let [status, contentType, data] = await httpProxy(url, params);
+  let [status, , data] = await httpProxy(url, params);
   if (status === 401) {
     [status, data] = await login(widget);
 
@@ -56,13 +56,13 @@ export default async function floodProxyHandler(req, res) {
 
     // refresh the cookie header from the jar, otherwise the retry reuses the stale session cookie
     setCookieHeader(url, params, { overwrite: true });
-    [status, contentType, data] = await httpProxy(url, params);
+    [status, , data] = await httpProxy(url, params);
   }
 
   if (status !== 200) {
     logger.error("HTTP %d getting data from flood.  Data: %s", status, data);
   }
 
-  if (contentType) res.setHeader("Content-Type", contentType);
+  res.setHeader("Content-Type", status === 200 ? "application/json" : "text/plain; charset=utf-8");
   return res.status(status).send(data);
 }

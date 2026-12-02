@@ -59,6 +59,6 @@ describe("widgets/watchtower/proxy", () => {
     });
     expect(res.statusCode).toBe(200);
     expect(res.body).toEqual({ watchtower_running: "1", watchtower_status: "3" });
-    expect(res.setHeader).toHaveBeenCalledWith("Content-Type", "text/plain");
+    expect(res.setHeader).not.toHaveBeenCalledWith("Content-Type", "text/plain");
   });
 });

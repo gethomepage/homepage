@@ -263,7 +263,8 @@
         "download": "Загрузка",
         "upload": "Отдача",
         "leech": "Лич",
-        "seed": "Сид"
+        "seed": "Сид",
+        "complete": "Complete"
     },
     "qui": {
         "leech": "Лич",

@@ -263,7 +263,8 @@
         "download": "İndirme",
         "upload": "Gönderme",
         "leech": "İndirilen",
-        "seed": "Gönderilen"
+        "seed": "Gönderilen",
+        "complete": "Complete"
     },
     "qui": {
         "leech": "Leech",

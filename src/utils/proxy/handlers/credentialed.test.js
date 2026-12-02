@@ -163,6 +163,20 @@ describe("utils/proxy/handlers/credentialed", () => {
     expect(res.body).toEqual({ count: 7 });
   });
 
+  it("serves a JSON buffer as JSON even when upstream labels it HTML", async () => {
+    getServiceWidget.mockResolvedValue({ type: "gitea", url: "http://example", key: "token" });
+    const body = Buffer.from('{"message":"<script>alert(1)</script>"}');
+    httpProxy.mockResolvedValueOnce([200, "text/html", body]);
+
+    const req = { method: "GET", query: { group: "g", service: "s", endpoint: "notifications", index: 0 } };
+    const res = createMockRes();
+
+    await credentialedProxyHandler(req, res);
+
+    expect(res.headers["Content-Type"]).toBe("application/json");
+    expect(res.body).toEqual(body);
+  });
+
   it("uses NC-Token auth for nextcloud widgets when key is provided", async () => {
     getServiceWidget.mockResolvedValue({ type: "nextcloud", url: "http://example", key: "nc-token" });
     httpProxy.mockResolvedValue([200, "application/json", { ok: true }]);
