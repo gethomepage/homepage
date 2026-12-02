@@ -263,7 +263,8 @@
         "download": "Download",
         "upload": "Upload",
         "leech": "In download",
-        "seed": "Seed"
+        "seed": "Seed",
+        "complete": "Complete"
     },
     "qui": {
         "leech": "Leech",

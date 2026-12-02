@@ -263,7 +263,8 @@
         "download": "Преузимање",
         "upload": "Слање",
         "leech": "Leech",
-        "seed": "Seed"
+        "seed": "Seed",
+        "complete": "Complete"
     },
     "qui": {
         "leech": "Leech",

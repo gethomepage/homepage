@@ -263,7 +263,8 @@
         "download": "Descarga",
         "upload": "Subida",
         "leech": "Descargando",
-        "seed": "Semillas"
+        "seed": "Semillas",
+        "complete": "Complete"
     },
     "qui": {
         "leech": "Sanguijuela",

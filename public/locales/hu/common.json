@@ -263,7 +263,8 @@
         "download": "Letöltés",
         "upload": "Feltöltés",
         "leech": "Leech",
-        "seed": "Seed"
+        "seed": "Seed",
+        "complete": "Complete"
     },
     "qui": {
         "leech": "Leech",
