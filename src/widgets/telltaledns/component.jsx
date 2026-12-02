@@ -5,7 +5,7 @@ import { useTranslation } from "next-i18next/pages";
 import useWidgetAPI from "utils/proxy/use-widget-api";
 import withWidgetFields from "utils/widget-fields";
 
-export const telltaleDefaultFields = ["queries", "blocked", "blockedPercent", "servfail"];
+export const telltalednsDefaultFields = ["queries", "blocked", "blockedPercent", "servfail"];
 
 const countFields = ["queries", "blocked", "cached", "forwarded", "nxdomain", "servfail", "activeClients"];
 const percentFields = ["blockedPercent", "cacheHitPercent"];
@@ -13,7 +13,7 @@ const percentFields = ["blockedPercent", "cacheHitPercent"];
 export default function Component({ service: configuredService }) {
   const { t } = useTranslation();
 
-  const service = withWidgetFields(configuredService, telltaleDefaultFields);
+  const service = withWidgetFields(configuredService, telltalednsDefaultFields);
   const { widget } = service;
 
   const { data, error } = useWidgetAPI(widget, "summary");
@@ -26,7 +26,7 @@ export default function Component({ service: configuredService }) {
     return (
       <Container service={service}>
         {widget.fields.map((field) => (
-          <Block key={field} label={`telltale.${field}`} />
+          <Block key={field} label={`telltaledns.${field}`} />
         ))}
       </Container>
     );
@@ -51,7 +51,7 @@ export default function Component({ service: configuredService }) {
   return (
     <Container service={service}>
       {widget.fields.map((field) => (
-        <Block key={field} label={`telltale.${field}`} value={format(field)} />
+        <Block key={field} label={`telltaledns.${field}`} value={format(field)} />
       ))}
     </Container>
   );

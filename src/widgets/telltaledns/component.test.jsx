@@ -23,7 +23,7 @@ const summary = {
   activeClients: 57,
 };
 
-describe("widgets/telltale/component", () => {
+describe("widgets/telltaledns/component", () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
@@ -31,55 +31,57 @@ describe("widgets/telltale/component", () => {
   it("defaults to four fields and renders placeholders while loading", () => {
     useWidgetAPI.mockReturnValue({ data: undefined, error: undefined });
 
-    const service = { widget: { type: "telltale" } };
+    const service = { widget: { type: "telltaledns" } };
     const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
 
     expect(service.widget.fields).toBeUndefined();
     expect(container.querySelectorAll(".service-block")).toHaveLength(4);
-    expect(screen.getByText("telltale.queries")).toBeInTheDocument();
-    expect(screen.getByText("telltale.blocked")).toBeInTheDocument();
-    expect(screen.getByText("telltale.blockedPercent")).toBeInTheDocument();
-    expect(screen.getByText("telltale.servfail")).toBeInTheDocument();
+    expect(screen.getByText("telltaledns.queries")).toBeInTheDocument();
+    expect(screen.getByText("telltaledns.blocked")).toBeInTheDocument();
+    expect(screen.getByText("telltaledns.blockedPercent")).toBeInTheDocument();
+    expect(screen.getByText("telltaledns.servfail")).toBeInTheDocument();
   });
 
   it("renders the summary counts and percentages when loaded", () => {
     useWidgetAPI.mockReturnValue({ data: summary, error: undefined });
 
-    const { container } = renderWithProviders(<Component service={{ widget: { type: "telltale" } }} />, {
+    const { container } = renderWithProviders(<Component service={{ widget: { type: "telltaledns" } }} />, {
       settings: { hideErrors: false },
     });
 
     expect(container.querySelectorAll(".service-block")).toHaveLength(4);
-    expectBlockValue(container, "telltale.queries", "164278");
-    expectBlockValue(container, "telltale.blocked", "27599");
-    expectBlockValue(container, "telltale.blockedPercent", "16.8");
-    expectBlockValue(container, "telltale.servfail", "28");
+    expectBlockValue(container, "telltaledns.queries", "164278");
+    expectBlockValue(container, "telltaledns.blocked", "27599");
+    expectBlockValue(container, "telltaledns.blockedPercent", "16.8");
+    expectBlockValue(container, "telltaledns.servfail", "28");
   });
 
   it("honours configured fields and formats the cache hit percentage", () => {
     useWidgetAPI.mockReturnValue({ data: summary, error: undefined });
 
-    const service = { widget: { type: "telltale", fields: ["cacheHitPercent", "activeClients"] } };
+    const service = { widget: { type: "telltaledns", fields: ["cacheHitPercent", "activeClients"] } };
     const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
 
     expect(container.querySelectorAll(".service-block")).toHaveLength(2);
-    expectBlockValue(container, "telltale.cacheHitPercent", "31.1");
-    expectBlockValue(container, "telltale.activeClients", "57");
+    expectBlockValue(container, "telltaledns.cacheHitPercent", "31.1");
+    expectBlockValue(container, "telltaledns.activeClients", "57");
   });
 
   it("degrades to a dash when the API omits a field", () => {
     useWidgetAPI.mockReturnValue({ data: { queries: 1 }, error: undefined });
 
-    const service = { widget: { type: "telltale", fields: ["blockedPercent"] } };
+    const service = { widget: { type: "telltaledns", fields: ["blockedPercent"] } };
     const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
 
-    expectBlockValue(container, "telltale.blockedPercent", "-");
+    expectBlockValue(container, "telltaledns.blockedPercent", "-");
   });
 
   it("renders the error UI when the API errors", () => {
     useWidgetAPI.mockReturnValue({ data: undefined, error: { message: "Telltale rejected the API token" } });
 
-    renderWithProviders(<Component service={{ widget: { type: "telltale" } }} />, { settings: { hideErrors: false } });
+    renderWithProviders(<Component service={{ widget: { type: "telltaledns" } }} />, {
+      settings: { hideErrors: false },
+    });
 
     expect(screen.getAllByText(/widget\.api_error/i).length).toBeGreaterThan(0);
   });

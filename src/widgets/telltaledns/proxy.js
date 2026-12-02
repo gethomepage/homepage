@@ -5,13 +5,13 @@ import { httpProxy } from "utils/proxy/http";
 import validateWidgetData from "utils/proxy/validate-widget-data";
 import widgets from "widgets/widgets";
 
-const proxyName = "telltaleProxyHandler";
+const proxyName = "telltalednsProxyHandler";
 const logger = createLogger(proxyName);
 
 // Telltale's API takes an explicit `from`/`to` range and silently ignores a
 // `window=` parameter, so the range is computed here from the widget's
 // `range` option instead of being forwarded as-is.
-export const telltaleRanges = {
+export const telltalednsRanges = {
   "1h": 60 * 60 * 1000,
   "6h": 6 * 60 * 60 * 1000,
   "24h": 24 * 60 * 60 * 1000,
@@ -20,7 +20,7 @@ export const telltaleRanges = {
 };
 const defaultRange = "24h";
 
-export default async function telltaleProxyHandler(req, res) {
+export default async function telltalednsProxyHandler(req, res) {
   const { group, service, index, endpoint } = req.query;
 
   if (!group || !service) {
@@ -29,9 +29,9 @@ export default async function telltaleProxyHandler(req, res) {
   }
 
   const widget = await getServiceWidget(group, service, index);
-  const definition = widgets.telltale;
+  const definition = widgets.telltaledns;
 
-  if (!widget || widget.type !== "telltale" || !widget.url) {
+  if (!widget || widget.type !== "telltaledns" || !widget.url) {
     logger.error("Invalid or missing widget for service '%s' in group '%s'", service, group);
     return res.status(400).json({ error: "Invalid widget configuration" });
   }
@@ -47,7 +47,7 @@ export default async function telltaleProxyHandler(req, res) {
     return res.status(403).json({ error: "Unsupported service endpoint" });
   }
 
-  const rangeMs = telltaleRanges[widget.range] ?? telltaleRanges[defaultRange];
+  const rangeMs = telltalednsRanges[widget.range] ?? telltalednsRanges[defaultRange];
   const from = new Date(Date.now() - rangeMs).toISOString();
   const url = `${formatApiCall(definition.api, { url: widget.url, endpoint: mapping.endpoint })}?from=${encodeURIComponent(
     from,

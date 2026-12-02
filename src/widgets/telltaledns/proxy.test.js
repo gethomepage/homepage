@@ -23,7 +23,7 @@ vi.mock("utils/proxy/http", () => ({
 
 vi.mock("widgets/widgets", () => ({
   default: {
-    telltale: {
+    telltaledns: {
       api: "{url}/api/v1/{endpoint}",
       mappings: {
         summary: { endpoint: "stats/summary", validate: ["queries", "blocked", "blockedPercent"] },
@@ -32,7 +32,7 @@ vi.mock("widgets/widgets", () => ({
   },
 }));
 
-import telltaleProxyHandler from "./proxy";
+import telltalednsProxyHandler from "./proxy";
 
 const summary = JSON.stringify({ queries: 10, blocked: 2, blockedPercent: 20 });
 const summaryBuffer = Buffer.from(summary);
@@ -68,17 +68,17 @@ function createReq(overrides = {}) {
   return { query: { group: "Network", service: "dns1", index: "0", endpoint: "stats/summary", ...overrides } };
 }
 
-describe("widgets/telltale/proxy", () => {
+describe("widgets/telltaledns/proxy", () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
   it("sends the agent token as a bearer header and asks for the configured range", async () => {
-    getServiceWidget.mockResolvedValue({ type: "telltale", url: "http://dns1:8053", key: "tt_abc", range: "7d" });
+    getServiceWidget.mockResolvedValue({ type: "telltaledns", url: "http://dns1:8053", key: "tt_abc", range: "7d" });
     httpProxy.mockResolvedValue([200, "application/json", summaryBuffer]);
 
     const res = createRes();
-    await telltaleProxyHandler(createReq(), res);
+    await telltalednsProxyHandler(createReq(), res);
 
     const [url, options] = httpProxy.mock.calls[0];
     expect(url).toContain("http://dns1:8053/api/v1/stats/summary?from=");
@@ -92,10 +92,10 @@ describe("widgets/telltale/proxy", () => {
   });
 
   it("defaults to a 24h range", async () => {
-    getServiceWidget.mockResolvedValue({ type: "telltale", url: "http://dns1:8053", key: "tt_abc" });
+    getServiceWidget.mockResolvedValue({ type: "telltaledns", url: "http://dns1:8053", key: "tt_abc" });
     httpProxy.mockResolvedValue([200, "application/json", summaryBuffer]);
 
-    await telltaleProxyHandler(createReq(), createRes());
+    await telltalednsProxyHandler(createReq(), createRes());
 
     const from = new URL(httpProxy.mock.calls[0][0]).searchParams.get("from");
     const ageHours = (Date.now() - new Date(from).getTime()) / 3600000;
@@ -104,42 +104,42 @@ describe("widgets/telltale/proxy", () => {
   });
 
   it("explains a rejected token instead of echoing the upstream body", async () => {
-    getServiceWidget.mockResolvedValue({ type: "telltale", url: "http://dns1:8053", key: "tt_bad" });
+    getServiceWidget.mockResolvedValue({ type: "telltaledns", url: "http://dns1:8053", key: "tt_bad" });
     httpProxy.mockResolvedValue([401, "application/json", '{"error":"unauthorized"}']);
 
     const res = createRes();
-    await telltaleProxyHandler(createReq(), res);
+    await telltalednsProxyHandler(createReq(), res);
 
     expect(res.statusCode).toBe(401);
     expect(res.body.error.message).toBe("Telltale rejected the API token");
   });
 
   it("requires a key", async () => {
-    getServiceWidget.mockResolvedValue({ type: "telltale", url: "http://dns1:8053" });
+    getServiceWidget.mockResolvedValue({ type: "telltaledns", url: "http://dns1:8053" });
 
     const res = createRes();
-    await telltaleProxyHandler(createReq(), res);
+    await telltalednsProxyHandler(createReq(), res);
 
     expect(res.statusCode).toBe(400);
     expect(httpProxy).not.toHaveBeenCalled();
   });
 
   it("rejects endpoints that are not mapped", async () => {
-    getServiceWidget.mockResolvedValue({ type: "telltale", url: "http://dns1:8053", key: "tt_abc" });
+    getServiceWidget.mockResolvedValue({ type: "telltaledns", url: "http://dns1:8053", key: "tt_abc" });
 
     const res = createRes();
-    await telltaleProxyHandler(createReq({ endpoint: "users" }), res);
+    await telltalednsProxyHandler(createReq({ endpoint: "users" }), res);
 
     expect(res.statusCode).toBe(403);
     expect(httpProxy).not.toHaveBeenCalled();
   });
 
   it("flags a payload that is missing the metric keys", async () => {
-    getServiceWidget.mockResolvedValue({ type: "telltale", url: "http://dns1:8053", key: "tt_abc" });
+    getServiceWidget.mockResolvedValue({ type: "telltaledns", url: "http://dns1:8053", key: "tt_abc" });
     httpProxy.mockResolvedValue([200, "application/json", '{"ok":true}']);
 
     const res = createRes();
-    await telltaleProxyHandler(createReq(), res);
+    await telltalednsProxyHandler(createReq(), res);
 
     expect(res.body.error.message).toBe("Invalid data");
   });

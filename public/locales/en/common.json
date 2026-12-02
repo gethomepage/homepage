@@ -422,7 +422,7 @@
         "totalDropped": "Dropped",
         "totalClients": "Clients"
     },
-    "telltale": {
+    "telltaledns": {
         "queries": "Queries",
         "blocked": "Blocked",
         "blockedPercent": "Blocked %",

@@ -15,8 +15,8 @@ Defaults to: `["queries", "blocked", "blockedPercent", "servfail"]`
 
 ```yaml
 widget:
-  type: telltale
-  url: http://telltale.host.or.ip:8053
+  type: telltaledns
+  url: http://telltaledns.host.or.ip:8053
   key: tt_<id>_<secret>
   range: 24h # optional, one of 1h, 6h, 24h, 7d, 30d; defaults to 24h
 ```
