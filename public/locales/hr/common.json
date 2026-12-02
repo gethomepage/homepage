@@ -263,7 +263,8 @@
         "download": "Preuzmi",
         "upload": "Prenesi",
         "leech": "Korištenje tuđeg sadržaja",
-        "seed": "Prenošenje preuzetog sadržaja"
+        "seed": "Prenošenje preuzetog sadržaja",
+        "complete": "Complete"
     },
     "qui": {
         "leech": "Leech",

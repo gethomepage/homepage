@@ -263,7 +263,8 @@
         "download": "Baixada",
         "upload": "Pujada",
         "leech": "Sangonera",
-        "seed": "Sembrat"
+        "seed": "Sembrat",
+        "complete": "Complete"
     },
     "qui": {
         "leech": "Sangonera",

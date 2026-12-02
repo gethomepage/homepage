@@ -263,7 +263,8 @@
         "download": "Réception",
         "upload": "Envoi",
         "leech": "En téléchargement",
-        "seed": "En partage"
+        "seed": "En partage",
+        "complete": "Complete"
     },
     "qui": {
         "leech": "En téléchargement",

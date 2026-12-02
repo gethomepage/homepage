@@ -263,7 +263,8 @@
         "download": "Tải xuống",
         "upload": "Tải lên",
         "leech": "Leecher",
-        "seed": "Seeder"
+        "seed": "Seeder",
+        "complete": "Complete"
     },
     "qui": {
         "leech": "Leech",

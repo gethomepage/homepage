@@ -263,7 +263,8 @@
         "download": "Stahování",
         "upload": "Nahrávání",
         "leech": "Leechované",
-        "seed": "Seedované"
+        "seed": "Seedované",
+        "complete": "Complete"
     },
     "qui": {
         "leech": "Leechované",
