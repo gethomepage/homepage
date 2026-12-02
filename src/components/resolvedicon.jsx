@@ -3,6 +3,8 @@ import { useContext } from "react";
 import { SettingsContext } from "utils/contexts/settings";
 import { ThemeContext } from "utils/contexts/theme";
 
+import selfhstIcons from "utils/selfhst-icons";
+
 const iconSetURLs = {
   mdi: "https://cdn.jsdelivr.net/npm/@mdi/svg@latest/svg/",
   si: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/",
@@ -29,6 +31,10 @@ export default function ResolvedIcon({ icon, width = 32, height = 32, alt = "log
         alt={alt}
       />
     );
+  }
+
+  if (selfhstIcons.has(icon.replace(".svg", "").replace(".png", "").replace(".webp", ""))) {
+    icon = `sh-${icon}`;
   }
 
   // check mdi- or si- prefixed icons
