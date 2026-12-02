@@ -85,4 +85,12 @@ describe("widgets/telltaledns/component", () => {
 
     expect(screen.getAllByText(/widget\.api_error/i).length).toBeGreaterThan(0);
   });
+  it("renders an unformatted value for a field it does not know", () => {
+    useWidgetAPI.mockReturnValue({ data: { somethingElse: "plain" }, error: undefined });
+
+    const service = { widget: { type: "telltaledns", fields: ["somethingElse"] } };
+    const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
+
+    expectBlockValue(container, "telltaledns.somethingElse", "plain");
+  });
 });

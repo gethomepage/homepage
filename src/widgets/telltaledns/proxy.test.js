@@ -143,4 +143,34 @@ describe("widgets/telltaledns/proxy", () => {
 
     expect(res.body.error.message).toBe("Invalid data");
   });
+  it("answers 400 when the proxy is called without a group or service", async () => {
+    const res = createRes();
+    await telltalednsProxyHandler({ query: { endpoint: "stats/summary" } }, res);
+
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toBe("Invalid proxy service type");
+    expect(httpProxy).not.toHaveBeenCalled();
+  });
+
+  it("answers 400 when the service has no telltaledns widget", async () => {
+    getServiceWidget.mockResolvedValue(undefined);
+
+    const res = createRes();
+    await telltalednsProxyHandler(createReq(), res);
+
+    expect(res.statusCode).toBe(400);
+    expect(res.body.error).toBe("Invalid widget configuration");
+    expect(httpProxy).not.toHaveBeenCalled();
+  });
+
+  it("answers 502 and names the upstream status when Telltale fails", async () => {
+    getServiceWidget.mockResolvedValue({ type: "telltaledns", url: "http://dns1:8053", key: "tt_abc" });
+    httpProxy.mockResolvedValue([503, "application/json", '{"detail":"maintenance"}']);
+
+    const res = createRes();
+    await telltalednsProxyHandler(createReq(), res);
+
+    expect(res.statusCode).toBe(502);
+    expect(res.body.error.message).toBe("Telltale answered HTTP 503");
+  });
 });
