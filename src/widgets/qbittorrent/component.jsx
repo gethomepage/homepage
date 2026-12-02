@@ -18,9 +18,7 @@ const LEECHING_STATES = [ // Listed by priority for sorting the queue
   "queuedDL",
   "pausedDL",
 ];
-const leechOrder = new Map(
-  LEECHING_STATES.map((state, index) => [state, index])
-);
+const leechOrder = new Map(LEECHING_STATES.map((state, index) => [state, index]));
 
 export default function Component({ service: configuredService }) {
   const { t } = useTranslation();
