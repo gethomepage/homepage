@@ -1,0 +1,86 @@
+// @vitest-environment jsdom
+
+import { screen } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import { renderWithProviders } from "test-utils/render-with-providers";
+import { expectBlockValue } from "test-utils/widget-assertions";
+
+const { useWidgetAPI } = vi.hoisted(() => ({ useWidgetAPI: vi.fn() }));
+vi.mock("utils/proxy/use-widget-api", () => ({ default: useWidgetAPI }));
+
+import Component from "./component";
+
+const summary = {
+  queries: 164278,
+  blocked: 27599,
+  blockedPercent: 16.8,
+  cached: 34614,
+  cacheHitPercent: 31.1,
+  forwarded: 76705,
+  nxdomain: 36278,
+  servfail: 28,
+  activeClients: 57,
+};
+
+describe("widgets/telltale/component", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it("defaults to four fields and renders placeholders while loading", () => {
+    useWidgetAPI.mockReturnValue({ data: undefined, error: undefined });
+
+    const service = { widget: { type: "telltale" } };
+    const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
+
+    expect(service.widget.fields).toBeUndefined();
+    expect(container.querySelectorAll(".service-block")).toHaveLength(4);
+    expect(screen.getByText("telltale.queries")).toBeInTheDocument();
+    expect(screen.getByText("telltale.blocked")).toBeInTheDocument();
+    expect(screen.getByText("telltale.blockedPercent")).toBeInTheDocument();
+    expect(screen.getByText("telltale.servfail")).toBeInTheDocument();
+  });
+
+  it("renders the summary counts and percentages when loaded", () => {
+    useWidgetAPI.mockReturnValue({ data: summary, error: undefined });
+
+    const { container } = renderWithProviders(<Component service={{ widget: { type: "telltale" } }} />, {
+      settings: { hideErrors: false },
+    });
+
+    expect(container.querySelectorAll(".service-block")).toHaveLength(4);
+    expectBlockValue(container, "telltale.queries", "164278");
+    expectBlockValue(container, "telltale.blocked", "27599");
+    expectBlockValue(container, "telltale.blockedPercent", "16.8");
+    expectBlockValue(container, "telltale.servfail", "28");
+  });
+
+  it("honours configured fields and formats the cache hit percentage", () => {
+    useWidgetAPI.mockReturnValue({ data: summary, error: undefined });
+
+    const service = { widget: { type: "telltale", fields: ["cacheHitPercent", "activeClients"] } };
+    const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
+
+    expect(container.querySelectorAll(".service-block")).toHaveLength(2);
+    expectBlockValue(container, "telltale.cacheHitPercent", "31.1");
+    expectBlockValue(container, "telltale.activeClients", "57");
+  });
+
+  it("degrades to a dash when the API omits a field", () => {
+    useWidgetAPI.mockReturnValue({ data: { queries: 1 }, error: undefined });
+
+    const service = { widget: { type: "telltale", fields: ["blockedPercent"] } };
+    const { container } = renderWithProviders(<Component service={service} />, { settings: { hideErrors: false } });
+
+    expectBlockValue(container, "telltale.blockedPercent", "-");
+  });
+
+  it("renders the error UI when the API errors", () => {
+    useWidgetAPI.mockReturnValue({ data: undefined, error: { message: "Telltale rejected the API token" } });
+
+    renderWithProviders(<Component service={{ widget: { type: "telltale" } }} />, { settings: { hideErrors: false } });
+
+    expect(screen.getAllByText(/widget\.api_error/i).length).toBeGreaterThan(0);
+  });
+});

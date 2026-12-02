@@ -138,6 +138,7 @@ You can also find a list of all available service widgets in the sidebar navigat
 - [Tailscale](tailscale.md)
 - [Tandoor](tandoor.md)
 - [Technitium DNS](technitium.md)
+- [TelltaleDNS](telltaledns.md)
 - [TDarr](tdarr.md)
 - [Traefik](traefik.md)
 - [Transmission](transmission.md)

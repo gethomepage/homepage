@@ -422,6 +422,17 @@
         "totalDropped": "Dropped",
         "totalClients": "Clients"
     },
+    "telltale": {
+        "queries": "Queries",
+        "blocked": "Blocked",
+        "blockedPercent": "Blocked %",
+        "cached": "Cached",
+        "cacheHitPercent": "Cache Hit",
+        "forwarded": "Forwarded",
+        "nxdomain": "NXDOMAIN",
+        "servfail": "SERVFAIL",
+        "activeClients": "Clients"
+    },
     "tdarr": {
         "queue": "Queue",
         "processed": "Processed",
