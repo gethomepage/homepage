@@ -79,4 +79,16 @@ describe("components/resolvedicon", () => {
     renderWithContexts(<ResolvedIcon icon="foo.png" />);
     expect(screen.getAllByTestId("next-image")[1].getAttribute("data-src")).toContain("/dashboard-icons/png/foo.png");
   });
+
+  it("redirects icons removed from dashboard-icons to selfh.st", () => {
+    renderWithContexts(<ResolvedIcon icon="plex.svg" />);
+    expect(screen.getAllByTestId("next-image")[0].getAttribute("data-src")).toContain(
+      "/selfhst/icons@main/svg/plex.svg",
+    );
+
+    renderWithContexts(<ResolvedIcon icon="home-assistant" />);
+    expect(screen.getAllByTestId("next-image")[1].getAttribute("data-src")).toContain(
+      "/selfhst/icons@main/png/home-assistant.png",
+    );
+  });
 });
