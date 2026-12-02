@@ -8,6 +8,19 @@ import useWidgetAPI from "utils/proxy/use-widget-api";
 import withWidgetFields from "utils/widget-fields";
 const DEFAULT_FIELDS = ["leech", "download", "seed", "upload"];
 const SEEDING_STATES = ["uploading", "stalledUP", "forcedUP"];
+const LEECHING_STATES = [ // Listed by priority for sorting the queue
+  "downloading",
+  "forcedDL",
+  "metaDL",
+  "forcedMetaDL",
+  "checkingDL",
+  "stalledDL",
+  "queuedDL",
+  "pausedDL",
+];
+const leechOrder = new Map(
+  LEECHING_STATES.map((state, index) => [state, index])
+);
 
 export default function Component({ service: configuredService }) {
   const { t } = useTranslation();
@@ -45,26 +58,16 @@ export default function Component({ service: configuredService }) {
     if (torrent.progress === 1) {
       completed += 1;
     }
+
     if (SEEDING_STATES.includes(torrent.state)) seeded += 1;
-    if (torrent.state.includes("DL") || torrent.state === "downloading") {
-      leechTorrents.push(torrent);
-    }
+    if (LEECHING_STATES.includes(torrent.state)) leechTorrents.push(torrent);
+
   }
 
   const leech = torrentData.length - completed;
-  const statePriority = [
-    "downloading",
-    "forcedDL",
-    "metaDL",
-    "forcedMetaDL",
-    "checkingDL",
-    "stalledDL",
-    "queuedDL",
-    "pausedDL",
-  ];
   leechTorrents.sort((firstTorrent, secondTorrent) => {
-    const firstStateIndex = statePriority.indexOf(firstTorrent.state);
-    const secondStateIndex = statePriority.indexOf(secondTorrent.state);
+    const firstStateIndex = leechOrder.get(firstTorrent.state);
+    const secondStateIndex = leechOrder.get(secondTorrent.state);
     if (firstStateIndex !== secondStateIndex) {
       return firstStateIndex - secondStateIndex;
     }
