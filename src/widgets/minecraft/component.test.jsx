@@ -59,4 +59,25 @@ describe("widgets/minecraft/component", () => {
     expectBlockValue(container, "minecraft.version", "1.20.1");
     expectBlockValue(container, "minecraft.latency", "42");
   });
+
+  it("renders down status when server is offline", () => {
+    useWidgetAPI.mockReturnValue({
+      data: {
+        online: false,
+        players: { online: 0, max: 10 },
+        version: "1.20.1",
+        latency: null,
+      },
+      error: undefined,
+    });
+
+    const { container } = renderWithProviders(<Component service={{ widget: { type: "minecraft" } }} />, {
+      settings: { hideErrors: false },
+    });
+
+    expectBlockValue(container, "minecraft.status", "minecraft.down");
+    expectBlockValue(container, "minecraft.players", "0 / 10");
+    expectBlockValue(container, "minecraft.version", "1.20.1");
+    expectBlockValue(container, "minecraft.latency", "-");
+  });
 });
