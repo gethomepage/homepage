@@ -12,8 +12,8 @@ RomM 5.5.0 and later need user credentials or a Client API Token with the `roms.
 widget:
   type: romm
   url: http://romm.host.or.ip
-  key: rmm_yourtoken # required unless using username and password
-  # username: username # required unless using key
-  # password: password # required unless using key
+  key: rmm_yourtoken
+  # username: username
+  # password: password
   fields: ["platforms", "totalRoms", "saves", "states"] # optional - default fields shown
 ```
