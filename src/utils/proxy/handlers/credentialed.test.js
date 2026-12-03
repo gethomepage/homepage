@@ -35,6 +35,7 @@ vi.mock("widgets/widgets", () => ({
     proxmox: { api: "{url}/api2/json/{endpoint}" },
     truenas: { api: "{url}/api/v2.0/{endpoint}" },
     ntfy: { api: "{url}/{endpoint}" },
+    romm: { api: "{url}/api/{endpoint}" },
     whatsupdocker: { api: "{url}/{endpoint}" },
     proxmoxbackupserver: { api: "{url}/api2/json/{endpoint}" },
     checkmk: { api: "{url}/{endpoint}" },
@@ -291,6 +292,26 @@ describe("utils/proxy/handlers/credentialed", () => {
 
     const [, params] = httpProxy.mock.calls.at(-1);
     expect(params.headers.Authorization).toBeUndefined();
+  });
+
+  it.each([
+    [{ type: "romm", url: "http://romm", key: "rmm_test" }, "Bearer rmm_test"],
+    [
+      { type: "romm", url: "http://romm", username: "u", password: "p" },
+      `Basic ${Buffer.from("u:p").toString("base64")}`,
+    ],
+    [{ type: "romm", url: "http://romm" }, undefined],
+  ])("sets the RomM Authorization header for %o", async (widget, authorization) => {
+    getServiceWidget.mockResolvedValue(widget);
+    httpProxy.mockResolvedValue([200, "application/json", { ok: true }]);
+
+    const req = { method: "GET", query: { group: "g", service: "s", endpoint: "stats", index: 0 } };
+    const res = createMockRes();
+
+    await credentialedProxyHandler(req, res);
+
+    const [, params] = httpProxy.mock.calls.at(-1);
+    expect(params.headers.Authorization).toBe(authorization);
   });
 
   it.each([
