@@ -26,7 +26,9 @@ export default function Component({ service }) {
   const statusIndicator = serverData.online ? t("minecraft.up") : t("minecraft.down");
   const players = serverData.players ? `${serverData.players.online} / ${serverData.players.max}` : "-";
   const version = serverData.version || "-";
-  const latency = serverData.latency != null ? `${serverData.latency} ms` : "-";
+  const latency = serverData.online
+    ? t("common.ms", { value: serverData.latency, style: "unit", unit: "millisecond" })
+    : "-";
 
   return (
     <Container service={service}>
