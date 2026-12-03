@@ -57,6 +57,6 @@ describe("widgets/minecraft/component", () => {
     expectBlockValue(container, "minecraft.status", "minecraft.up");
     expectBlockValue(container, "minecraft.players", "2 / 10");
     expectBlockValue(container, "minecraft.version", "1.20.1");
-    expectBlockValue(container, "minecraft.latency", "42 ms");
+    expectBlockValue(container, "minecraft.latency", "42");
   });
 });
