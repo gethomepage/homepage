@@ -492,7 +492,8 @@
         "version": "版本",
         "status": "状态",
         "up": "在线",
-        "down": "离线"
+        "down": "离线",
+        "latency": "Latency"
     },
     "miniflux": {
         "read": "已读",

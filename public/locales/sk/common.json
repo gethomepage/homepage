@@ -492,7 +492,8 @@
         "version": "Verzia",
         "status": "Stav",
         "up": "Online",
-        "down": "Nedostupné"
+        "down": "Nedostupné",
+        "latency": "Latency"
     },
     "miniflux": {
         "read": "Prečítané",

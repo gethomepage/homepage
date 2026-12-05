@@ -492,7 +492,8 @@
         "version": "버전",
         "status": "상태",
         "up": "온라인",
-        "down": "오프라인"
+        "down": "오프라인",
+        "latency": "Latency"
     },
     "miniflux": {
         "read": "읽음",

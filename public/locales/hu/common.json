@@ -492,7 +492,8 @@
         "version": "Verzió",
         "status": "Státusz",
         "up": "Kapcsolódva",
-        "down": "Nem elérhető"
+        "down": "Nem elérhető",
+        "latency": "Latency"
     },
     "miniflux": {
         "read": "Olvasott",

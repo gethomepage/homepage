@@ -492,7 +492,8 @@
         "version": "Version",
         "status": "Statut",
         "up": "En ligne",
-        "down": "Hors ligne"
+        "down": "Hors ligne",
+        "latency": "Latency"
     },
     "miniflux": {
         "read": "Lu",

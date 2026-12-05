@@ -264,7 +264,7 @@
         "upload": "Pujada",
         "leech": "Sangonera",
         "seed": "Sembrat",
-        "complete": "Complete"
+        "complete": "Completat"
     },
     "qui": {
         "leech": "Sangonera",
@@ -492,7 +492,8 @@
         "version": "Versió",
         "status": "Estat",
         "up": "En línia",
-        "down": "Fora de línia"
+        "down": "Fora de línia",
+        "latency": "Latència"
     },
     "miniflux": {
         "read": "Llegit",
