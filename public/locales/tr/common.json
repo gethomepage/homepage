@@ -492,7 +492,8 @@
         "version": "Sürüm",
         "status": "Durum",
         "up": "Çevrimiçi",
-        "down": "Çevrimdışı"
+        "down": "Çevrimdışı",
+        "latency": "Latency"
     },
     "miniflux": {
         "read": "Okunmuş",

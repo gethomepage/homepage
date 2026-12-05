@@ -492,7 +492,8 @@
         "version": "Wersja",
         "status": "Status",
         "up": "Online",
-        "down": "Offline"
+        "down": "Offline",
+        "latency": "Latency"
     },
     "miniflux": {
         "read": "Przeczytane",

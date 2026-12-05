@@ -492,7 +492,8 @@
         "version": "الإصدار",
         "status": "الحالة",
         "up": "مُتّصل",
-        "down": "غير متصل"
+        "down": "غير متصل",
+        "latency": "Latency"
     },
     "miniflux": {
         "read": "قراءة",

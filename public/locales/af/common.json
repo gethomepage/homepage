@@ -492,7 +492,8 @@
         "version": "Weergawe",
         "status": "Status",
         "up": "Aanlyn",
-        "down": "Vanlyn af"
+        "down": "Vanlyn af",
+        "latency": "Latency"
     },
     "miniflux": {
         "read": "Gelees",

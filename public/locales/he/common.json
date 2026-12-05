@@ -492,7 +492,8 @@
         "version": "גרסה",
         "status": "סטטוס",
         "up": "מקוון",
-        "down": "לא מקוון"
+        "down": "לא מקוון",
+        "latency": "Latency"
     },
     "miniflux": {
         "read": "נקרא",

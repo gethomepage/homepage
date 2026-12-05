@@ -492,7 +492,8 @@
         "version": "Версия",
         "status": "Статус",
         "up": "В сети",
-        "down": "Не в сети"
+        "down": "Не в сети",
+        "latency": "Latency"
     },
     "miniflux": {
         "read": "Прочитано",
