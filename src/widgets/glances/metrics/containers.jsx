@@ -1,6 +1,7 @@
 import ResolvedIcon from "components/resolvedicon";
 import { useTranslation } from "next-i18next/pages";
 
+import { getItems } from "../api-data";
 import Block from "../components/block";
 import Container from "../components/container";
 
@@ -15,6 +16,12 @@ const statusMap = {
 };
 
 const defaultInterval = 1000;
+
+function containerMemory(item) {
+  // v3/v4: nested `memory` object; v5: flat `memory_*` fields
+  if (item.memory) return item.memory.usage - item.memory.inactive_file;
+  return item.memory_usage_no_cache ?? item.memory_usage;
+}
 
 export default function Component({ service }) {
   const { t } = useTranslation();
@@ -41,7 +48,7 @@ export default function Component({ service }) {
     );
   }
 
-  const visibleData = data.slice(0, chart ? 5 : 1);
+  const visibleData = getItems(data).slice(0, chart ? 5 : 1);
   let headerYPosition = "top-4";
   let listYPosition = "bottom-4";
   if (chart) {
@@ -69,7 +76,7 @@ export default function Component({ service }) {
                 <div className="opacity-25 w-14 text-right">{item.cpu_percent.toFixed(1)}%</div>
                 <div className="opacity-25 w-14 text-right">
                   {t("common.bytes", {
-                    value: item.memory.usage - item.memory.inactive_file,
+                    value: containerMemory(item),
                     maximumFractionDigits: 0,
                   })}
                 </div>

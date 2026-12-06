@@ -1,6 +1,7 @@
 import ResolvedIcon from "components/resolvedicon";
 import { useTranslation } from "next-i18next/pages";
 
+import { getItems } from "../api-data";
 import Block from "../components/block";
 import Container from "../components/container";
 
@@ -43,7 +44,7 @@ export default function Component({ service }) {
     );
   }
 
-  const visibleData = data.slice(0, chart ? 5 : 1);
+  const visibleData = getItems(data).slice(0, chart ? 5 : 1);
   let headerYPosition = "top-4";
   let listYPosition = "bottom-4";
   if (chart) {

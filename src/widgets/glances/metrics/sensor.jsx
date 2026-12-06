@@ -2,6 +2,7 @@ import { useTranslation } from "next-i18next/pages";
 import dynamic from "next/dynamic";
 import { useCallback } from "react";
 
+import { findItem } from "../api-data";
 import Block from "../components/block";
 import Container from "../components/container";
 
@@ -27,7 +28,7 @@ export default function Component({ service }) {
   const handleData = useCallback(
     (newData) => {
       if (!newData?.error) {
-        const sensorData = newData.find((item) => item.label === sensorName);
+        const sensorData = findItem(newData, sensorName, "label");
         if (sensorData) addDataPoint({ value: sensorData.value });
       }
     },
@@ -55,7 +56,7 @@ export default function Component({ service }) {
     );
   }
 
-  const sensorData = data.find((item) => item.label === sensorName);
+  const sensorData = findItem(data, sensorName, "label");
 
   if (!sensorData) {
     return (

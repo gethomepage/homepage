@@ -2,6 +2,7 @@ import { useTranslation } from "next-i18next/pages";
 import dynamic from "next/dynamic";
 import { useCallback } from "react";
 
+import { findItem, perSecond } from "../api-data";
 import Block from "../components/block";
 import Container from "../components/container";
 
@@ -22,20 +23,21 @@ export default function Component({ service }) {
   const apiVersion = parseVersionForUrl(version, 3);
   const [, diskName] = widget.metric.split(":");
 
-  const [dataPoints, addDataPoint] = useDataPoints(pointsLimit, {
-    read_bytes: 0,
-    write_bytes: 0,
-    time_since_update: 0,
-  });
+  const [dataPoints, addDataPoint] = useDataPoints(pointsLimit, { a: 0, b: 0 });
 
   const handleData = useCallback(
     (newData) => {
       if (!newData?.error) {
-        const diskData = newData.find((item) => item.disk_name === diskName);
-        if (diskData) addDataPoint(diskData);
+        const diskData = findItem(newData, diskName, "disk_name");
+        if (diskData) {
+          addDataPoint({
+            a: perSecond(diskData, "read_bytes", apiVersion),
+            b: perSecond(diskData, "write_bytes", apiVersion),
+          });
+        }
       }
     },
-    [addDataPoint, diskName],
+    [addDataPoint, apiVersion, diskName],
   );
 
   const { data, error } = useWidgetAPI(
@@ -46,12 +48,6 @@ export default function Component({ service }) {
     },
     { onSuccess: handleData },
   );
-
-  const calculateRates = (d) =>
-    d.map((item) => ({
-      a: item.read_bytes / item.time_since_update,
-      b: item.write_bytes / item.time_since_update,
-    }));
 
   if (error || (data && data.error)) {
     const finalError = error || data.error;
@@ -66,7 +62,7 @@ export default function Component({ service }) {
     );
   }
 
-  const diskData = data.find((item) => item.disk_name === diskName);
+  const diskData = findItem(data, diskName, "disk_name");
 
   if (!diskData) {
     return (
@@ -76,8 +72,7 @@ export default function Component({ service }) {
     );
   }
 
-  const diskRates = calculateRates(dataPoints);
-  const currentRate = diskRates[diskRates.length - 1];
+  const currentRate = dataPoints[dataPoints.length - 1];
 
   return (
     <Container chart={chart}>
@@ -85,7 +80,7 @@ export default function Component({ service }) {
         <ChartDual
           chartMin={widget.chartMin}
           chartMax={widget.chartMax}
-          dataPoints={diskRates}
+          dataPoints={dataPoints}
           label={[t("glances.read"), t("glances.write")]}
           max={diskData.critical}
           formatter={(value) =>

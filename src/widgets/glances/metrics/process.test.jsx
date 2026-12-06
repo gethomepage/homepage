@@ -35,4 +35,19 @@ describe("widgets/glances/metrics/process", () => {
     expect(screen.queryByText("second")).not.toBeInTheDocument();
     expect(data).toHaveLength(2);
   });
+
+  it("renders glances v5 processes from the data envelope", () => {
+    useWidgetAPI.mockReturnValue({
+      data: {
+        _key: "pid",
+        data: [{ pid: 1, name: "init", status: "S", cpu_percent: 2.25, memory_info: { rss: 1234, vms: 5678 } }],
+      },
+      error: undefined,
+    });
+    renderWithProviders(<Component service={{ widget: { chart: false, version: 5 } }} />, {
+      settings: { hideErrors: false },
+    });
+    expect(screen.getByText("init")).toBeInTheDocument();
+    expect(screen.getByText("1234")).toBeInTheDocument();
+  });
 });

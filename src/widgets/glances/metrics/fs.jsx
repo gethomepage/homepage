@@ -1,5 +1,6 @@
 import { useTranslation } from "next-i18next/pages";
 
+import { findItem } from "../api-data";
 import Block from "../components/block";
 import Container from "../components/container";
 
@@ -32,7 +33,7 @@ export default function Component({ service }) {
     );
   }
 
-  const fsData = data.find((item) => item[item.key] === fsName);
+  const fsData = findItem(data, fsName);
 
   if (!fsData) {
     return (

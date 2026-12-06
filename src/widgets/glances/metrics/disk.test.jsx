@@ -22,4 +22,16 @@ describe("widgets/glances/metrics/disk", () => {
     );
     expect(screen.getByText("-")).toBeInTheDocument();
   });
+
+  it("finds the disk in a glances v5 data envelope", () => {
+    useWidgetAPI.mockReturnValue({
+      data: { _key: "disk_name", data: [{ disk_name: "sda", read_bytes: 10, write_bytes: 20 }] },
+      error: undefined,
+    });
+    renderWithProviders(
+      <Component service={{ widget: { chart: false, version: 5, pointsLimit: 3, metric: "disk:sda" } }} />,
+      { settings: { hideErrors: false } },
+    );
+    expect(screen.queryByText("-")).not.toBeInTheDocument();
+  });
 });

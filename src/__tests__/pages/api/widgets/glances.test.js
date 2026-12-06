@@ -74,6 +74,42 @@ describe("pages/api/widgets/glances", () => {
     });
   });
 
+  it("normalizes glances v5 responses (data envelope, uptime seconds)", async () => {
+    getPrivateWidgetOptions.mockResolvedValueOnce({ url: "http://glances" });
+
+    httpProxy
+      .mockResolvedValueOnce([200, null, Buffer.from(JSON.stringify({ total: 1 }))]) // cpu
+      .mockResolvedValueOnce([200, null, Buffer.from(JSON.stringify({ min15: 2 }))]) // load
+      .mockResolvedValueOnce([200, null, Buffer.from(JSON.stringify({ available: 3 }))]) // mem
+      .mockResolvedValueOnce([200, null, Buffer.from(JSON.stringify({ _levels: {}, seconds: 90061 }))]) // uptime
+      .mockResolvedValueOnce([
+        200,
+        null,
+        Buffer.from(JSON.stringify({ _key: "label", data: [{ label: "Core 0", value: 50 }] })),
+      ]) // sensors
+      .mockResolvedValueOnce([
+        200,
+        null,
+        Buffer.from(JSON.stringify({ _key: "mnt_point", data: [{ mnt_point: "/", percent: 1 }] })),
+      ]); // fs
+
+    const req = { query: { index: "0", uptime: "1", cputemp: "1", disk: "1", version: "5" } };
+    const res = createMockRes();
+
+    await handler(req, res);
+
+    expect(httpProxy).toHaveBeenCalledWith("http://glances/api/5/cpu", expect.any(Object));
+    expect(res.statusCode).toBe(200);
+    expect(res.body).toEqual({
+      cpu: { total: 1 },
+      load: { min15: 2 },
+      mem: { available: 3 },
+      uptime: "1 days, 1:01:01",
+      sensors: [{ label: "Core 0", value: 50 }],
+      fs: [{ mnt_point: "/", percent: 1 }],
+    });
+  });
+
   it("does not call optional endpoints unless requested", async () => {
     getPrivateWidgetOptions.mockResolvedValueOnce({ url: "http://glances" });
 

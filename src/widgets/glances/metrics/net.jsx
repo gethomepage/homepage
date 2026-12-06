@@ -2,6 +2,7 @@ import { useTranslation } from "next-i18next/pages";
 import dynamic from "next/dynamic";
 import { useCallback } from "react";
 
+import { findItem, perSecond } from "../api-data";
 import Block from "../components/block";
 import Container from "../components/container";
 
@@ -32,17 +33,17 @@ export default function Component({ service }) {
   const handleData = useCallback(
     (newData) => {
       if (!newData?.error) {
-        const interfaceData = newData.find((item) => item[item.key] === interfaceName);
+        const interfaceData = findItem(newData, interfaceName);
 
         if (interfaceData) {
           addDataPoint({
-            a: (interfaceData[rxKey] * 8) / interfaceData.time_since_update,
-            b: (interfaceData[txKey] * 8) / interfaceData.time_since_update,
+            a: perSecond(interfaceData, rxKey, apiVersion) * 8,
+            b: perSecond(interfaceData, txKey, apiVersion) * 8,
           });
         }
       }
     },
-    [addDataPoint, interfaceName, rxKey, txKey],
+    [addDataPoint, apiVersion, interfaceName, rxKey, txKey],
   );
 
   const { data, error } = useWidgetAPI(
@@ -67,7 +68,7 @@ export default function Component({ service }) {
     );
   }
 
-  const interfaceData = data.find((item) => item[item.key] === interfaceName);
+  const interfaceData = findItem(data, interfaceName);
 
   if (!interfaceData) {
     return (
@@ -101,7 +102,7 @@ export default function Component({ service }) {
 
         <div className="text-xs opacity-75">
           {t("common.bitrate", {
-            value: (interfaceData[rxKey] * 8) / interfaceData.time_since_update,
+            value: perSecond(interfaceData, rxKey, apiVersion) * 8,
             maximumFractionDigits: 0,
           })}{" "}
           {t("docker.rx")}
@@ -119,7 +120,7 @@ export default function Component({ service }) {
       <Block position="bottom-3 right-3">
         <div className="text-xs opacity-75">
           {t("common.bitrate", {
-            value: (interfaceData[txKey] * 8) / interfaceData.time_since_update,
+            value: perSecond(interfaceData, txKey, apiVersion) * 8,
             maximumFractionDigits: 0,
           })}{" "}
           {t("docker.tx")}

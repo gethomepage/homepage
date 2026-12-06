@@ -105,4 +105,20 @@ describe("widgets/glances/metrics/containers", () => {
     expect(screen.queryByText("item-5")).not.toBeInTheDocument();
     expect(data).toHaveLength(6);
   });
+
+  it("renders glances v5 containers from the data envelope with flat memory fields", () => {
+    useWidgetAPI.mockReturnValue({
+      data: {
+        _key: "name",
+        data: [{ id: "one", status: "running", name: "alpha", cpu_percent: 1.5, memory_usage_no_cache: 700 }],
+      },
+      error: undefined,
+    });
+    renderWithProviders(<Component service={{ widget: { chart: false, version: 5 } }} />, {
+      settings: { hideErrors: false },
+    });
+    expect(screen.getByText("alpha")).toBeInTheDocument();
+    expect(screen.getByText("1.5%")).toBeInTheDocument();
+    expect(screen.getByText("common.bytes:700")).toBeInTheDocument();
+  });
 });
