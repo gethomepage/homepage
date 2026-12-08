@@ -1,15 +1,24 @@
 // @vitest-environment jsdom
 
-import { screen } from "@testing-library/react";
+import { act, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { renderWithProviders } from "test-utils/render-with-providers";
 
 const { useWidgetAPI } = vi.hoisted(() => ({ useWidgetAPI: vi.fn() }));
 vi.mock("utils/proxy/use-widget-api", () => ({ default: useWidgetAPI }));
-vi.mock("next/dynamic", () => ({ default: () => () => null }));
+// Render chart data points as JSON so tests can assert what onSuccess recorded.
+vi.mock("next/dynamic", () => ({
+  default: () =>
+    function ChartMock({ dataPoints }) {
+      return <div data-testid="chart">{JSON.stringify(dataPoints)}</div>;
+    },
+}));
 
 import Component from "./sensor";
+
+const fireSuccess = (payload) => act(() => useWidgetAPI.mock.calls.at(-1)[3].onSuccess(payload));
+const chartPoints = () => JSON.parse(screen.getAllByTestId("chart").at(-1).textContent);
 
 describe("widgets/glances/metrics/sensor", () => {
   it("renders a placeholder while loading", () => {
@@ -34,5 +43,25 @@ describe("widgets/glances/metrics/sensor", () => {
 
     expect(screen.getByText("-")).toBeInTheDocument();
     expect(data).toEqual([{ label: "Other", value: 42 }]);
+  });
+
+  it("records the v5 sensor value via onSuccess and ignores errors or unknown labels", () => {
+    const v5 = {
+      _key: "label",
+      data: [{ label: "Package id (mean)", type: "temperature_core", unit: "C", value: 38, warning: 74, critical: 94 }],
+    };
+    useWidgetAPI.mockReturnValue({ data: v5, error: undefined });
+    renderWithProviders(
+      <Component
+        service={{ widget: { chart: true, version: 5, pointsLimit: 2, metric: "sensor:Package id (mean)" } }}
+      />,
+      { settings: { hideErrors: false } },
+    );
+    fireSuccess({ error: "boom" });
+    fireSuccess({ _key: "label", data: [{ label: "Other", value: 1 }] });
+    expect(chartPoints()).toEqual([{ value: null }, { value: null }]);
+
+    fireSuccess(v5);
+    expect(chartPoints().at(-1)).toEqual({ value: 38 });
   });
 });

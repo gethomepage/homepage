@@ -39,6 +39,8 @@ describe("widgets/glances/api-data", () => {
     expect(formatUptime("3 days, 4:05:06")).toBe("3 days, 4:05:06");
     expect(formatUptime({ seconds: 3 * 86400 + 4 * 3600 + 5 * 60 + 6 })).toBe("3 days, 4:05:06");
     expect(formatUptime({ seconds: 3661 })).toBe("1:01:01");
+    expect(formatUptime(3661)).toBe("1:01:01");
+    expect(formatUptime({ seconds: Number.NaN })).toBeUndefined();
     expect(formatUptime(undefined)).toBeUndefined();
   });
 });

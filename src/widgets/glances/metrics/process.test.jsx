@@ -50,4 +50,20 @@ describe("widgets/glances/metrics/process", () => {
     expect(screen.getByText("init")).toBeInTheDocument();
     expect(screen.getByText("1234")).toBeInTheDocument();
   });
+
+  it("shows up to 5 glances v5 processes when chart is enabled", () => {
+    const data = Array.from({ length: 6 }).map((_, index) => ({
+      pid: index + 1,
+      name: `proc-${index}`,
+      status: "R",
+      cpu_percent: 10 - index,
+      memory_info: { rss: 1000 + index },
+    }));
+    useWidgetAPI.mockReturnValue({ data: { _key: "pid", data }, error: undefined });
+    renderWithProviders(<Component service={{ widget: { chart: true, version: 5 } }} />, {
+      settings: { hideErrors: false },
+    });
+    expect(screen.getByText("proc-4")).toBeInTheDocument();
+    expect(screen.queryByText("proc-5")).not.toBeInTheDocument();
+  });
 });
