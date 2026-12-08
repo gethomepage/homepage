@@ -74,6 +74,176 @@ describe("components/quicklaunch", () => {
     state.widgets = {};
   });
 
+  it.each([{}, { searchDescriptions: true }, { searchDescriptions: true, searchAbbreviations: false }])(
+    "keeps abbreviation matching disabled unless enabled (%j)",
+    (quicklaunch) => {
+      renderWithProviders(
+        <Wrapper
+          servicesAndBookmarks={[
+            { name: "Reference", description: "DX documentation", href: "https://reference.example" },
+            { name: "DX first", href: "https://first.example" },
+            { name: "DX exact", abbr: "DX", href: "https://exact.example" },
+            { name: "Archive", abbr: "DX", href: "https://archive.example" },
+          ]}
+        />,
+        { settings: { quicklaunch } },
+      );
+
+      fireEvent.change(screen.getByPlaceholderText("Search"), { target: { value: "dx" } });
+
+      expect(screen.queryByText("Archive")).not.toBeInTheDocument();
+      expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual([
+        expect.stringContaining("DX first"),
+        expect.stringContaining("DX exact"),
+        ...(quicklaunch.searchDescriptions ? [expect.stringContaining("Reference")] : []),
+      ]);
+    },
+  );
+
+  it("matches bookmark and service abbreviations case-insensitively when enabled", () => {
+    renderWithProviders(
+      <Wrapper
+        servicesAndBookmarks={[
+          { name: "Reference", abbr: "Gh", href: "https://reference.example" },
+          { name: "Console", abbr: "gHOSS", type: "service", href: "https://console.example" },
+          { name: "Plain", href: "https://plain.example" },
+          { name: "Garden", abbr: "", href: "https://garden.example" },
+        ]}
+      />,
+      { settings: { quicklaunch: { searchAbbreviations: true } } },
+    );
+    const input = screen.getByPlaceholderText("Search");
+
+    fireEvent.change(input, { target: { value: "G" } });
+    expect(screen.getByText("Reference")).toBeInTheDocument();
+    expect(screen.getByText("Console")).toBeInTheDocument();
+    expect(screen.getByText("Garden")).toBeInTheDocument();
+    expect(screen.queryByText("Plain")).not.toBeInTheDocument();
+
+    fireEvent.change(input, { target: { value: "gH" } });
+    expect(screen.getByText("Reference")).toBeInTheDocument();
+    expect(screen.getByText("Console")).toBeInTheDocument();
+
+    fireEvent.change(input, { target: { value: "GhOsS" } });
+    expect(screen.queryByText("Reference")).not.toBeInTheDocument();
+    expect(screen.getByText("Console")).toBeInTheDocument();
+  });
+
+  it("ranks exact abbreviations first without description search and preserves ties", () => {
+    renderWithProviders(
+      <Wrapper
+        servicesAndBookmarks={[
+          { name: "GH projects", href: "https://projects.example" },
+          { name: "Console", abbr: "GHX", href: "https://console.example" },
+          { name: "Reference", abbr: "GH", href: "https://reference.example" },
+          { name: "GH notes", href: "https://notes.example" },
+        ]}
+      />,
+      { settings: { quicklaunch: { searchAbbreviations: true } } },
+    );
+
+    fireEvent.change(screen.getByPlaceholderText("Search"), { target: { value: "gh" } });
+
+    expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual([
+      expect.stringContaining("Reference"),
+      expect.stringContaining("GH projects"),
+      expect.stringContaining("Console"),
+      expect.stringContaining("GH notes"),
+    ]);
+  });
+
+  it("recomputes abbreviation matches and resets selection when the query changes", () => {
+    renderWithProviders(
+      <Wrapper
+        servicesAndBookmarks={[
+          { name: "Reference", abbr: "GH", href: "https://reference.example" },
+          { name: "Console", abbr: "G", href: "https://console.example" },
+          { name: "GH guide", href: "https://guide.example" },
+          { name: "Archive", abbr: "GHI", href: "https://archive.example" },
+        ]}
+      />,
+      { settings: { quicklaunch: { searchAbbreviations: true } } },
+    );
+    const input = screen.getByPlaceholderText("Search");
+
+    fireEvent.change(input, { target: { value: "gh" } });
+    expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual([
+      expect.stringContaining("Reference"),
+      expect.stringContaining("GH guide"),
+      expect.stringContaining("Archive"),
+    ]);
+    fireEvent.keyDown(input, { key: "ArrowDown" });
+    expect(screen.getByText("GH guide").closest("button").className).toContain("bg-theme-300/50");
+
+    fireEvent.change(input, { target: { value: "g" } });
+    expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual([
+      expect.stringContaining("Console"),
+      expect.stringContaining("Reference"),
+      expect.stringContaining("GH guide"),
+      expect.stringContaining("Archive"),
+    ]);
+    expect(screen.getByText("Console").closest("button").className).toContain("bg-theme-300/50");
+
+    fireEvent.change(input, { target: { value: "ghi" } });
+    expect(screen.getAllByRole("listitem")).toHaveLength(1);
+    expect(screen.getByText("Archive")).toBeInTheDocument();
+
+    fireEvent.change(input, { target: { value: "unmatched" } });
+    expect(screen.queryAllByRole("listitem")).toHaveLength(0);
+  });
+
+  it("opens the highest-ranked abbreviation match on Enter using its target", async () => {
+    const openSpy = vi.spyOn(window, "open").mockImplementation(() => null);
+    try {
+      renderWithProviders(
+        <Wrapper
+          servicesAndBookmarks={[
+            { name: "GH projects", href: "https://projects.example" },
+            { name: "Reference", abbr: "GH", href: "https://reference.example", target: "_self" },
+          ]}
+        />,
+        { settings: { target: "_blank", quicklaunch: { searchAbbreviations: true } } },
+      );
+      const input = screen.getByPlaceholderText("Search");
+
+      fireEvent.change(input, { target: { value: "gH" } });
+      fireEvent.keyDown(input, { key: "Enter" });
+
+      expect(openSpy).toHaveBeenCalledWith("https://reference.example", "_self", "noreferrer");
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 350));
+      });
+    } finally {
+      openSpy.mockRestore();
+    }
+  });
+
+  it("ranks combined matches and highlights only description-only matches", () => {
+    renderWithProviders(
+      <Wrapper
+        servicesAndBookmarks={[
+          { name: "Reference", description: "Use gh workflows", href: "https://reference.example" },
+          { name: "Console", abbr: "GHX", description: "gh health", href: "https://console.example" },
+          { name: "GH overview", description: "gh status", href: "https://overview.example" },
+          { name: "Dashboard", abbr: "GH", description: "gh metrics", href: "https://dashboard.example" },
+        ]}
+      />,
+      { settings: { quicklaunch: { searchAbbreviations: true, searchDescriptions: true } } },
+    );
+
+    fireEvent.change(screen.getByPlaceholderText("Search"), { target: { value: "gh" } });
+
+    expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual([
+      expect.stringContaining("Dashboard"),
+      expect.stringContaining("Console"),
+      expect.stringContaining("GH overview"),
+      expect.stringContaining("Reference"),
+    ]);
+    const highlights = screen.getAllByText("gh", { selector: "span" });
+    expect(highlights).toHaveLength(1);
+    expect(highlights[0].className).toContain("bg-theme-300/10");
+  });
+
   it("uses a custom provider from quicklaunch settings when configured", async () => {
     renderWithProviders(<Wrapper />, {
       settings: {

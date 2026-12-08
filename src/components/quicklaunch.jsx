@@ -27,6 +27,7 @@ function parseUrl(searchString) {
 
 function getSearchResults({
   hideVisitURL,
+  searchAbbreviations,
   searchDescriptions,
   searchProvider,
   searchString,
@@ -37,15 +38,20 @@ function getSearchResults({
 }) {
   if (searchString.trim().length === 0) return [];
 
+  const prioritizeMatches = searchDescriptions || searchAbbreviations;
   const results = servicesAndBookmarks.flatMap((result) => {
     const nameMatch = result.name.toLowerCase().includes(searchString);
+    const abbrMatch = searchAbbreviations && result.abbr?.toLowerCase().includes(searchString);
     const descriptionMatch = searchDescriptions && result.description?.toLowerCase().includes(searchString);
 
-    if (!nameMatch && !descriptionMatch) return [];
-    return [{ ...result, ...(searchDescriptions && { priority: nameMatch ? 2 : +descriptionMatch }) }];
+    if (!nameMatch && !abbrMatch && !descriptionMatch) return [];
+    const matchStrength =
+      abbrMatch && searchString.length === result.abbr.length ? 3 : abbrMatch || nameMatch ? 2 : +descriptionMatch;
+
+    return [{ ...result, ...(prioritizeMatches && { priority: matchStrength }) }];
   });
 
-  if (searchDescriptions) {
+  if (prioritizeMatches) {
     results.sort((a, b) => b.priority - a.priority);
   }
 
@@ -82,7 +88,7 @@ export default function QuickLaunch({ servicesAndBookmarks, searchString, setSea
   const { t } = useTranslation();
 
   const { settings } = useContext(SettingsContext);
-  const { searchDescriptions = false, hideVisitURL = false } = settings?.quicklaunch ?? {};
+  const { searchAbbreviations = false, searchDescriptions = false, hideVisitURL = false } = settings?.quicklaunch ?? {};
 
   const searchField = useRef();
 
@@ -228,6 +234,7 @@ export default function QuickLaunch({ servicesAndBookmarks, searchString, setSea
 
   const results = getSearchResults({
     hideVisitURL,
+    searchAbbreviations,
     searchDescriptions,
     searchProvider,
     searchString,
