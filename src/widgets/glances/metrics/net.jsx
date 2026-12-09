@@ -15,6 +15,9 @@ const ChartDual = dynamic(() => import("../components/chart_dual"), { ssr: false
 const defaultPointsLimit = 15;
 const defaultInterval = (isChart) => (isChart ? 1000 : 5000);
 
+// Glances 5 already reports per-second rates
+const perSecond = (item, key, widgetVersion) => (widgetVersion === 5 ? item[key] : item[key] / item.time_since_update);
+
 export default function Component({ service }) {
   const { t } = useTranslation();
   const { widget } = service;
@@ -36,8 +39,8 @@ export default function Component({ service }) {
 
         if (interfaceData) {
           addDataPoint({
-            a: (interfaceData[rxKey] * 8) / interfaceData.time_since_update,
-            b: (interfaceData[txKey] * 8) / interfaceData.time_since_update,
+            a: perSecond(interfaceData, rxKey, widgetVersion) * 8,
+            b: perSecond(interfaceData, txKey, widgetVersion) * 8,
           });
         }
       }
@@ -67,7 +70,7 @@ export default function Component({ service }) {
     );
   }
 
-  const interfaceData = data.find((item) => item[item.key] === interfaceName);
+  const interfaceData = data.find((item) => item.interface_name === interfaceName);
 
   if (!interfaceData) {
     return (
@@ -101,7 +104,7 @@ export default function Component({ service }) {
 
         <div className="text-xs opacity-75">
           {t("common.bitrate", {
-            value: (interfaceData[rxKey] * 8) / interfaceData.time_since_update,
+            value: perSecond(interfaceData, rxKey, widgetVersion) * 8,
             maximumFractionDigits: 0,
           })}{" "}
           {t("docker.rx")}
@@ -119,7 +122,7 @@ export default function Component({ service }) {
       <Block position="bottom-3 right-3">
         <div className="text-xs opacity-75">
           {t("common.bitrate", {
-            value: (interfaceData[txKey] * 8) / interfaceData.time_since_update,
+            value: perSecond(interfaceData, txKey, widgetVersion) * 8,
             maximumFractionDigits: 0,
           })}{" "}
           {t("docker.tx")}
