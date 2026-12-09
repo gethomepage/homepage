@@ -18,7 +18,6 @@ const statusMap = {
 const defaultInterval = 1000;
 
 function containerMemory(item) {
-  // v3/v4: nested `memory` object; v5: flat `memory_*` fields
   if (item.memory) return item.memory.usage - item.memory.inactive_file;
   return item.memory_usage_no_cache ?? item.memory_usage;
 }

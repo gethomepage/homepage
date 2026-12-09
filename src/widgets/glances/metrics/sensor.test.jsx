@@ -5,9 +5,13 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWithProviders } from "test-utils/render-with-providers";
 
-const { useWidgetAPI } = vi.hoisted(() => ({ useWidgetAPI: vi.fn() }));
-vi.mock("utils/proxy/use-widget-api", () => ({ default: useWidgetAPI }));
-// Render chart data points as JSON so tests can assert what onSuccess recorded.
+const { useWidgetAPI, swr } = vi.hoisted(() => ({ useWidgetAPI: vi.fn(), swr: {} }));
+vi.mock("utils/proxy/use-widget-api", () => ({
+  default: function useWidgetAPIMock(widget, endpoint, options, { onSuccess }) {
+    swr.onSuccess = onSuccess;
+    return useWidgetAPI(widget, endpoint, options);
+  },
+}));
 vi.mock("next/dynamic", () => ({
   default: () =>
     function ChartMock({ dataPoints }) {
@@ -17,7 +21,7 @@ vi.mock("next/dynamic", () => ({
 
 import Component from "./sensor";
 
-const fireSuccess = (payload) => act(() => useWidgetAPI.mock.calls.at(-1)[3].onSuccess(payload));
+const receiveResponse = (payload) => act(() => swr.onSuccess(payload));
 const chartPoints = () => JSON.parse(screen.getAllByTestId("chart").at(-1).textContent);
 
 describe("widgets/glances/metrics/sensor", () => {
@@ -57,11 +61,11 @@ describe("widgets/glances/metrics/sensor", () => {
       />,
       { settings: { hideErrors: false } },
     );
-    fireSuccess({ error: "boom" });
-    fireSuccess({ _key: "label", data: [{ label: "Other", value: 1 }] });
+    receiveResponse({ error: "boom" });
+    receiveResponse({ _key: "label", data: [{ label: "Other", value: 1 }] });
     expect(chartPoints()).toEqual([{ value: null }, { value: null }]);
 
-    fireSuccess(v5);
+    receiveResponse(v5);
     expect(chartPoints().at(-1)).toEqual({ value: 38 });
   });
 });

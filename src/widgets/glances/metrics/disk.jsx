@@ -22,6 +22,7 @@ export default function Component({ service }) {
   const { chart, refreshInterval = defaultInterval, pointsLimit = defaultPointsLimit, version = 3 } = widget;
   const apiVersion = parseVersionForUrl(version, 3);
   const [, diskName] = widget.metric.split(":");
+  const rateKey = apiVersion === 5 ? "common.byterate" : "common.bitrate";
 
   const [dataPoints, addDataPoint] = useDataPoints(pointsLimit, { a: 0, b: 0 });
 
@@ -84,7 +85,7 @@ export default function Component({ service }) {
           label={[t("glances.read"), t("glances.write")]}
           max={diskData.critical}
           formatter={(value) =>
-            t("common.bitrate", {
+            t(rateKey, {
               value,
             })
           }
@@ -94,13 +95,13 @@ export default function Component({ service }) {
       {currentRate && !error && (
         <Block position={chart ? "bottom-3 left-3" : "bottom-3 right-3"}>
           <div className="text-xs opacity-50 text-right">
-            {t("common.bitrate", {
+            {t(rateKey, {
               value: currentRate.a,
             })}{" "}
             {t("glances.read")}
           </div>
           <div className="text-xs opacity-50 text-right">
-            {t("common.bitrate", {
+            {t(rateKey, {
               value: currentRate.b,
             })}{" "}
             {t("glances.write")}
@@ -110,7 +111,7 @@ export default function Component({ service }) {
 
       <Block position={chart ? "bottom-3 right-3" : "bottom-3 left-3"}>
         <div className="text-xs opacity-75">
-          {t("common.bitrate", {
+          {t(rateKey, {
             value: currentRate.a + currentRate.b,
           })}
         </div>

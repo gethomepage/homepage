@@ -5,9 +5,13 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWithProviders } from "test-utils/render-with-providers";
 
-const { useWidgetAPI } = vi.hoisted(() => ({ useWidgetAPI: vi.fn() }));
-vi.mock("utils/proxy/use-widget-api", () => ({ default: useWidgetAPI }));
-// Render chart data points as JSON so tests can assert what onSuccess recorded.
+const { useWidgetAPI, swr } = vi.hoisted(() => ({ useWidgetAPI: vi.fn(), swr: {} }));
+vi.mock("utils/proxy/use-widget-api", () => ({
+  default: function useWidgetAPIMock(widget, endpoint, options, { onSuccess }) {
+    swr.onSuccess = onSuccess;
+    return useWidgetAPI(widget, endpoint, options);
+  },
+}));
 vi.mock("next/dynamic", () => ({
   default: () =>
     function ChartMock({ dataPoints }) {
@@ -15,9 +19,15 @@ vi.mock("next/dynamic", () => ({
     },
 }));
 
+vi.mock("next-i18next/pages", () => ({
+  useTranslation: () => ({
+    t: (key, opts) => (key.endsWith("rate") ? `${key}:${opts?.value}` : key),
+  }),
+}));
+
 import Component from "./disk";
 
-const fireSuccess = (payload) => act(() => useWidgetAPI.mock.calls.at(-1)[3].onSuccess(payload));
+const receiveResponse = (payload) => act(() => swr.onSuccess(payload));
 const chartPoints = () => JSON.parse(screen.getAllByTestId("chart").at(-1).textContent);
 
 describe("widgets/glances/metrics/disk", () => {
@@ -51,7 +61,7 @@ describe("widgets/glances/metrics/disk", () => {
       <Component service={{ widget: { chart: true, version: 5, pointsLimit: 3, metric: "disk:sda" } }} />,
       { settings: { hideErrors: false } },
     );
-    fireSuccess(v5);
+    receiveResponse(v5);
     expect(chartPoints().at(-1)).toEqual({ a: 10, b: 20 });
 
     const v4 = [{ disk_name: "sda", read_bytes: 20, write_bytes: 40, time_since_update: 2 }];
@@ -60,7 +70,7 @@ describe("widgets/glances/metrics/disk", () => {
       <Component service={{ widget: { chart: true, version: 4, pointsLimit: 3, metric: "disk:sda" } }} />,
       { settings: { hideErrors: false } },
     );
-    fireSuccess(v4);
+    receiveResponse(v4);
     expect(chartPoints().at(-1)).toEqual({ a: 10, b: 20 });
   });
 
@@ -71,11 +81,32 @@ describe("widgets/glances/metrics/disk", () => {
       <Component service={{ widget: { chart: true, version: 5, pointsLimit: 2, metric: "disk:sda" } }} />,
       { settings: { hideErrors: false } },
     );
-    fireSuccess({ error: "boom" });
-    fireSuccess({ _key: "disk_name", data: [{ disk_name: "sdb", read_bytes: 1, write_bytes: 1 }] });
+    receiveResponse({ error: "boom" });
+    receiveResponse({ _key: "disk_name", data: [{ disk_name: "sdb", read_bytes: 1, write_bytes: 1 }] });
     expect(chartPoints()).toEqual([
       { a: 0, b: 0 },
       { a: 0, b: 0 },
     ]);
+  });
+
+  it("labels v5 values as bytes per second and v3/v4 values as bits per second", () => {
+    const v5 = { _key: "disk_name", data: [{ disk_name: "sda", read_bytes: 10, write_bytes: 20 }] };
+    useWidgetAPI.mockReturnValue({ data: v5, error: undefined });
+    const { unmount } = renderWithProviders(
+      <Component service={{ widget: { chart: false, version: 5, pointsLimit: 3, metric: "disk:sda" } }} />,
+      { settings: { hideErrors: false } },
+    );
+    receiveResponse(v5);
+    expect(screen.getByText("common.byterate:30")).toBeInTheDocument();
+    unmount();
+
+    const v4 = [{ disk_name: "sda", read_bytes: 20, write_bytes: 40, time_since_update: 2 }];
+    useWidgetAPI.mockReturnValue({ data: v4, error: undefined });
+    renderWithProviders(
+      <Component service={{ widget: { chart: false, version: 4, pointsLimit: 3, metric: "disk:sda" } }} />,
+      { settings: { hideErrors: false } },
+    );
+    receiveResponse(v4);
+    expect(screen.getByText("common.bitrate:30")).toBeInTheDocument();
   });
 });

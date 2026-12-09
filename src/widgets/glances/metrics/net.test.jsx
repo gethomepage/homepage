@@ -5,9 +5,13 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWithProviders } from "test-utils/render-with-providers";
 
-const { useWidgetAPI } = vi.hoisted(() => ({ useWidgetAPI: vi.fn() }));
-vi.mock("utils/proxy/use-widget-api", () => ({ default: useWidgetAPI }));
-// Render chart data points as JSON so tests can assert what onSuccess recorded.
+const { useWidgetAPI, swr } = vi.hoisted(() => ({ useWidgetAPI: vi.fn(), swr: {} }));
+vi.mock("utils/proxy/use-widget-api", () => ({
+  default: function useWidgetAPIMock(widget, endpoint, options, { onSuccess }) {
+    swr.onSuccess = onSuccess;
+    return useWidgetAPI(widget, endpoint, options);
+  },
+}));
 vi.mock("next/dynamic", () => ({
   default: () =>
     function ChartMock({ dataPoints }) {
@@ -17,7 +21,7 @@ vi.mock("next/dynamic", () => ({
 
 import Component from "./net";
 
-const fireSuccess = (payload) => act(() => useWidgetAPI.mock.calls.at(-1)[3].onSuccess(payload));
+const receiveResponse = (payload) => act(() => swr.onSuccess(payload));
 const chartPoints = () => JSON.parse(screen.getAllByTestId("chart").at(-1).textContent);
 
 describe("widgets/glances/metrics/net", () => {
@@ -68,7 +72,7 @@ describe("widgets/glances/metrics/net", () => {
       <Component service={{ widget: { chart: true, version: 5, pointsLimit: 3, metric: "network:eth0" } }} />,
       { settings: { hideErrors: false } },
     );
-    fireSuccess(v5);
+    receiveResponse(v5);
     expect(chartPoints().at(-1)).toEqual({ a: 800, b: 400 });
 
     const v4 = [
@@ -79,7 +83,7 @@ describe("widgets/glances/metrics/net", () => {
       <Component service={{ widget: { chart: true, version: 4, pointsLimit: 3, metric: "network:eth0" } }} />,
       { settings: { hideErrors: false } },
     );
-    fireSuccess(v4);
+    receiveResponse(v4);
     expect(chartPoints().at(-1)).toEqual({ a: 400, b: 200 });
   });
 
@@ -90,8 +94,8 @@ describe("widgets/glances/metrics/net", () => {
       <Component service={{ widget: { chart: true, version: 5, pointsLimit: 2, metric: "network:eth0" } }} />,
       { settings: { hideErrors: false } },
     );
-    fireSuccess({ error: "boom" });
-    fireSuccess({ _key: "interface_name", data: [{ interface_name: "wlan0", bytes_recv: 5, bytes_sent: 5 }] });
+    receiveResponse({ error: "boom" });
+    receiveResponse({ _key: "interface_name", data: [{ interface_name: "wlan0", bytes_recv: 5, bytes_sent: 5 }] });
     expect(chartPoints()).toEqual([
       { a: 0, b: 0 },
       { a: 0, b: 0 },

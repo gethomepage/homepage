@@ -5,9 +5,13 @@ import { describe, expect, it, vi } from "vitest";
 
 import { renderWithProviders } from "test-utils/render-with-providers";
 
-const { useWidgetAPI } = vi.hoisted(() => ({ useWidgetAPI: vi.fn() }));
-vi.mock("utils/proxy/use-widget-api", () => ({ default: useWidgetAPI }));
-// Render chart data points as JSON so tests can assert what onSuccess recorded.
+const { useWidgetAPI, swr } = vi.hoisted(() => ({ useWidgetAPI: vi.fn(), swr: {} }));
+vi.mock("utils/proxy/use-widget-api", () => ({
+  default: function useWidgetAPIMock(widget, endpoint, options, { onSuccess }) {
+    swr.onSuccess = onSuccess;
+    return useWidgetAPI(widget, endpoint, options);
+  },
+}));
 vi.mock("next/dynamic", () => ({
   default: () =>
     function ChartMock({ dataPoints }) {
@@ -17,7 +21,7 @@ vi.mock("next/dynamic", () => ({
 
 import Component from "./gpu";
 
-const fireSuccess = (payload) => act(() => useWidgetAPI.mock.calls.at(-1)[3].onSuccess(payload));
+const receiveResponse = (payload) => act(() => swr.onSuccess(payload));
 const chartPoints = () => JSON.parse(screen.getAllByTestId("chart").at(-1).textContent);
 
 describe("widgets/glances/metrics/gpu", () => {
@@ -62,14 +66,14 @@ describe("widgets/glances/metrics/gpu", () => {
       <Component service={{ widget: { chart: true, version: 5, pointsLimit: 2, metric: "gpu:nvidia0" } }} />,
       { settings: { hideErrors: false } },
     );
-    fireSuccess({ error: "boom" });
-    fireSuccess({ _key: "gpu_id", data: [{ gpu_id: "nvidia1", mem: 1, proc: 1 }] });
+    receiveResponse({ error: "boom" });
+    receiveResponse({ _key: "gpu_id", data: [{ gpu_id: "nvidia1", mem: 1, proc: 1 }] });
     expect(chartPoints()).toEqual([
       { a: 0, b: 0 },
       { a: 0, b: 0 },
     ]);
 
-    fireSuccess(v5);
+    receiveResponse(v5);
     expect(chartPoints().at(-1)).toEqual({ a: 49.2, b: 100 });
   });
 });
