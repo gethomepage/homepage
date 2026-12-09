@@ -38,16 +38,15 @@ function getSearchResults({
   if (searchString.trim().length === 0) return [];
 
   const results = servicesAndBookmarks.flatMap((result) => {
-    const nameMatch = result.name.toLowerCase().includes(searchString);
+    const abbr = result.abbr?.toLowerCase();
+    const nameMatch = result.name.toLowerCase().includes(searchString) || abbr?.includes(searchString);
     const descriptionMatch = searchDescriptions && result.description?.toLowerCase().includes(searchString);
 
     if (!nameMatch && !descriptionMatch) return [];
-    return [{ ...result, ...(searchDescriptions && { priority: nameMatch ? 2 : +descriptionMatch }) }];
+    return [{ ...result, priority: abbr === searchString ? 3 : nameMatch ? 2 : 1 }];
   });
 
-  if (searchDescriptions) {
-    results.sort((a, b) => b.priority - a.priority);
-  }
+  results.sort((a, b) => b.priority - a.priority);
 
   if (searchProvider) {
     results.push({

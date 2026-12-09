@@ -316,6 +316,27 @@ describe("components/quicklaunch", () => {
     expect(input).toHaveValue("");
   });
 
+  it("matches abbreviations and ranks exact abbreviation matches first", () => {
+    renderWithProviders(
+      <Wrapper
+        servicesAndBookmarks={[
+          { name: "GH projects", href: "https://projects.example" },
+          { name: "Console", abbr: "GHX", href: "https://console.example" },
+          { name: "Reference", abbr: "GH", href: "https://reference.example" },
+          { name: "Plain", href: "https://plain.example" },
+        ]}
+      />,
+    );
+
+    fireEvent.change(screen.getByPlaceholderText("Search"), { target: { value: "gh" } });
+
+    expect(screen.getAllByRole("listitem").map((item) => item.textContent)).toEqual([
+      expect.stringContaining("Reference"),
+      expect.stringContaining("GH projects"),
+      expect.stringContaining("Console"),
+    ]);
+  });
+
   it("highlights matching description text when searchDescriptions is enabled", async () => {
     renderWithProviders(
       <Wrapper
