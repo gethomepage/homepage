@@ -20,10 +20,10 @@ export default function Component({ service }) {
   const { widget } = service;
   const { chart, metric } = widget;
   const { refreshInterval = defaultInterval(chart), pointsLimit = defaultPointsLimit, version = 3 } = widget;
-  const apiVersion = parseVersionForUrl(version, 3);
+  const widgetVersion = parseVersionForUrl(version, 3);
 
-  const rxKey = apiVersion === 3 ? "rx" : "bytes_recv";
-  const txKey = apiVersion === 3 ? "tx" : "bytes_sent";
+  const rxKey = widgetVersion === 3 ? "rx" : "bytes_recv";
+  const txKey = widgetVersion === 3 ? "tx" : "bytes_sent";
 
   const [, interfaceName] = metric.split(":");
 
@@ -32,7 +32,7 @@ export default function Component({ service }) {
   const handleData = useCallback(
     (newData) => {
       if (!newData?.error) {
-        const interfaceData = newData.find((item) => item[item.key] === interfaceName);
+        const interfaceData = newData.find((item) => item.interface_name === interfaceName);
 
         if (interfaceData) {
           addDataPoint({
@@ -42,12 +42,12 @@ export default function Component({ service }) {
         }
       }
     },
-    [addDataPoint, interfaceName, rxKey, txKey],
+    [addDataPoint, interfaceName, rxKey, txKey, widgetVersion],
   );
 
   const { data, error } = useWidgetAPI(
     widget,
-    `${apiVersion}/network`,
+    `${widgetVersion}/network`,
     {
       refreshInterval: Math.max(defaultInterval(chart), refreshInterval),
     },

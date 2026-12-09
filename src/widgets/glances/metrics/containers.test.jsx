@@ -85,6 +85,19 @@ describe("widgets/glances/metrics/containers", () => {
     expect(screen.getAllByTestId("resolvedicon")).toHaveLength(1);
   });
 
+  it("uses v5 memory_usage_no_cache", () => {
+    useWidgetAPI.mockReturnValue({
+      data: [{ id: "one", status: "running", name: "alpha", cpu_percent: 1, memory_usage_no_cache: 600 }],
+      error: undefined,
+    });
+
+    renderWithProviders(<Component service={{ widget: { chart: false, version: 5 } }} />, {
+      settings: { hideErrors: false },
+    });
+
+    expect(screen.getByText("common.bytes:600")).toBeInTheDocument();
+  });
+
   it("limits rows to 5 when chart is enabled", () => {
     const data = Array.from({ length: 6 }).map((_, index) => ({
       Id: `id-${index}`,
