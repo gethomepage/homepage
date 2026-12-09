@@ -40,7 +40,9 @@ async function retrieveFromGlancesAPI(privateWidgetOptions, endpoint) {
     throw new Error(errorMessage);
   }
 
-  return JSON.parse(Buffer.from(data).toString());
+  const json = JSON.parse(Buffer.from(data).toString());
+  // Glances 5 wraps list endpoints in { data: [...] }
+  return json?.data ?? json;
 }
 
 async function handler(req, res) {
