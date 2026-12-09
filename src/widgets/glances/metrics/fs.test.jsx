@@ -22,4 +22,16 @@ describe("widgets/glances/metrics/fs", () => {
     );
     expect(screen.getByText("-")).toBeInTheDocument();
   });
+
+  it("finds the mount by mnt_point", () => {
+    useWidgetAPI.mockReturnValue({
+      data: [{ mnt_point: "/mnt", size: 300, used: 100, free: 200 }],
+      error: undefined,
+    });
+    renderWithProviders(<Component service={{ widget: { chart: false, version: 5, metric: "fs:/mnt" } }} />, {
+      settings: { hideErrors: false },
+    });
+    expect(screen.getByText("100 resources.used")).toBeInTheDocument();
+    expect(screen.getByText("200 resources.free")).toBeInTheDocument();
+  });
 });
