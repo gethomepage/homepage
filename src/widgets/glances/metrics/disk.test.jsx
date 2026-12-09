@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import { screen } from "@testing-library/react";
+import { act, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import { renderWithProviders } from "test-utils/render-with-providers";
@@ -26,13 +26,25 @@ describe("widgets/glances/metrics/disk", () => {
     expect(screen.getByText("-")).toBeInTheDocument();
   });
 
-  it("labels disk throughput as a byte rate", () => {
-    useWidgetAPI.mockReturnValue({ data: [{ disk_name: "sda", read_bytes: 0, write_bytes: 0 }], error: undefined });
+  it.each([
+    [4, { disk_name: "sda", read_bytes: 2000, write_bytes: 1000, time_since_update: 2 }],
+    [5, { disk_name: "sda", read_bytes: 1000, write_bytes: 500 }],
+  ])("shows v%i disk throughput as a byte rate", (version, sample) => {
+    let onSuccess;
+    useWidgetAPI.mockImplementation((widget, endpoint, options, callbacks) => {
+      onSuccess = callbacks.onSuccess;
+      return { data: [sample], error: undefined };
+    });
     renderWithProviders(
-      <Component service={{ widget: { chart: false, version: 5, pointsLimit: 3, metric: "disk:sda" } }} />,
-      { settings: { hideErrors: false } },
+      <Component service={{ widget: { chart: false, version, pointsLimit: 3, metric: "disk:sda" } }} />,
+      {
+        settings: { hideErrors: false },
+      },
     );
-    expect(screen.getAllByText(/common\.byterate:0/)).toHaveLength(3);
-    expect(screen.queryByText(/common\.bitrate/)).toBeNull();
+    act(() => onSuccess([sample]));
+
+    expect(screen.getByText("common.byterate:1000 glances.read")).toBeInTheDocument();
+    expect(screen.getByText("common.byterate:500 glances.write")).toBeInTheDocument();
+    expect(screen.getByText("common.byterate:1500")).toBeInTheDocument();
   });
 });
