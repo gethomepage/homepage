@@ -74,6 +74,32 @@ describe("pages/api/widgets/glances", () => {
     });
   });
 
+  it("unwraps v5 list responses", async () => {
+    getPrivateWidgetOptions.mockResolvedValueOnce({ url: "http://glances" });
+
+    httpProxy
+      .mockResolvedValueOnce([200, null, Buffer.from(JSON.stringify({ total: 1 }))]) // cpu
+      .mockResolvedValueOnce([200, null, Buffer.from(JSON.stringify({ avg: 2 }))]) // load
+      .mockResolvedValueOnce([200, null, Buffer.from(JSON.stringify({ available: 3 }))]) // mem
+      .mockResolvedValueOnce([200, null, Buffer.from(JSON.stringify({ seconds: 60 }))]) // uptime
+      .mockResolvedValueOnce([200, null, Buffer.from(JSON.stringify({ data: [{ label: "cpu_thermal" }] }))]) // sensors
+      .mockResolvedValueOnce([200, null, Buffer.from(JSON.stringify({ data: [{ mnt_point: "/" }] }))]); // fs
+
+    const req = { query: { index: "0", uptime: "1", cputemp: "1", disk: "1", version: "5" } };
+    const res = createMockRes();
+
+    await handler(req, res);
+
+    expect(res.body).toEqual({
+      cpu: { total: 1 },
+      load: { avg: 2 },
+      mem: { available: 3 },
+      uptime: { seconds: 60 },
+      sensors: [{ label: "cpu_thermal" }],
+      fs: [{ mnt_point: "/" }],
+    });
+  });
+
   it("does not call optional endpoints unless requested", async () => {
     getPrivateWidgetOptions.mockResolvedValueOnce({ url: "http://glances" });
 
