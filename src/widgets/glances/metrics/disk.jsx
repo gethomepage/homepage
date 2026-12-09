@@ -92,7 +92,7 @@ export default function Component({ service }) {
           label={[t("glances.read"), t("glances.write")]}
           max={diskData.critical}
           formatter={(value) =>
-            t("common.bitrate", {
+            t("common.byterate", {
               value,
             })
           }
@@ -102,13 +102,13 @@ export default function Component({ service }) {
       {currentRate && !error && (
         <Block position={chart ? "bottom-3 left-3" : "bottom-3 right-3"}>
           <div className="text-xs opacity-50 text-right">
-            {t("common.bitrate", {
+            {t("common.byterate", {
               value: currentRate.a,
             })}{" "}
             {t("glances.read")}
           </div>
           <div className="text-xs opacity-50 text-right">
-            {t("common.bitrate", {
+            {t("common.byterate", {
               value: currentRate.b,
             })}{" "}
             {t("glances.write")}
@@ -118,7 +118,7 @@ export default function Component({ service }) {
 
       <Block position={chart ? "bottom-3 right-3" : "bottom-3 left-3"}>
         <div className="text-xs opacity-75">
-          {t("common.bitrate", {
+          {t("common.byterate", {
             value: currentRate.a + currentRate.b,
           })}
         </div>
