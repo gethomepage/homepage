@@ -17,7 +17,7 @@ widget:
   url: http://glances.host.or.ip:port
   username: user # optional if auth enabled in Glances
   password: pass # optional if auth enabled in Glances
-  version: 4 # required only if running glances v4 or higher, defaults to 3
+  version: 5 # or 4 for v4, defaults to 3
   metric: cpu
   diskUnits: bytes # optional, bytes (default) or bbytes. Only applies to disk
   refreshInterval: 5000 # optional - in milliseconds, defaults to 1000 or more, depending on the metric
@@ -66,8 +66,6 @@ The metric field in the configuration determines the type of system monitoring d
 `fs:<mnt_point>`: Disk usage for the specified mount point. Replace `<mnt_point>` with the path of your disk, e.g., `/mnt/storage`, as specified in glances.
 
 ## Chart range
-
-By default charts scale to fit the values shown. Set `chartMin` and / or `chartMax` to keep a fixed scale instead, e.g. `chartMax: 100` for `cpu`. Values are in the metric's base unit, e.g. bits per second for `network`.
 
 Note that min / max are not supported for `memory`, and a `chartMin` above 0 has no effect on `network`, `disk` and `gpu` (because their charts are stacked).
 
