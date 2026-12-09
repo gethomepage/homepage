@@ -169,7 +169,11 @@ export default function Widget({ options }) {
       {options.uptime && data.uptime && (
         <Resource
           icon={FaRegClock}
-          value={data.uptime.replace(" days,", t("glances.days")).replace(/:\d\d:\d\d$/g, t("glances.hours"))}
+          value={
+            data.uptime.seconds !== undefined
+              ? t("common.duration", { value: data.uptime.seconds })
+              : data.uptime.replace(" days,", t("glances.days")).replace(/:\d\d:\d\d$/g, t("glances.hours"))
+          }
           label={t("glances.uptime")}
           percentage={Math.round((new Date().getSeconds() / 60) * 100).toString()}
         />
