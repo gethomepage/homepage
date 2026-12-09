@@ -27,7 +27,7 @@ export default function Component({ service }) {
   const handleData = useCallback(
     (newData) => {
       if (!newData?.error) {
-        const gpuData = newData.find((item) => item[item.key] == gpuName);
+        const gpuData = newData.find((item) => item.gpu_id == gpuName);
         if (gpuData) addDataPoint({ a: gpuData.mem, b: gpuData.proc });
       }
     },
@@ -56,7 +56,7 @@ export default function Component({ service }) {
     );
   }
 
-  const gpuData = data.find((item) => item[item.key] == gpuName);
+  const gpuData = data.find((item) => item.gpu_id == gpuName);
 
   if (!gpuData) {
     return (
