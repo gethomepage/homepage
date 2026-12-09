@@ -7,7 +7,12 @@ import { renderWithProviders } from "test-utils/render-with-providers";
 
 const { useWidgetAPI } = vi.hoisted(() => ({ useWidgetAPI: vi.fn() }));
 vi.mock("utils/proxy/use-widget-api", () => ({ default: useWidgetAPI }));
-vi.mock("next/dynamic", () => ({ default: () => () => null }));
+vi.mock("next/dynamic", () => ({
+  default: () =>
+    function ChartMock({ dataPoints, formatter }) {
+      return <div data-testid="chart">{formatter(dataPoints.at(-1).a)}</div>;
+    },
+}));
 vi.mock("next-i18next/pages", () => ({
   useTranslation: () => ({ t: (key, opts) => (opts ? `${key}:${opts.value}` : key) }),
 }));
@@ -36,7 +41,7 @@ describe("widgets/glances/metrics/disk", () => {
       return { data: [sample], error: undefined };
     });
     renderWithProviders(
-      <Component service={{ widget: { chart: false, version, pointsLimit: 3, metric: "disk:sda" } }} />,
+      <Component service={{ widget: { chart: true, version, pointsLimit: 3, metric: "disk:sda" } }} />,
       {
         settings: { hideErrors: false },
       },
@@ -46,5 +51,6 @@ describe("widgets/glances/metrics/disk", () => {
     expect(screen.getByText("common.byterate:1000 glances.read")).toBeInTheDocument();
     expect(screen.getByText("common.byterate:500 glances.write")).toBeInTheDocument();
     expect(screen.getByText("common.byterate:1500")).toBeInTheDocument();
+    expect(screen.getByTestId("chart")).toHaveTextContent(/^common\.byterate:1000$/);
   });
 });
