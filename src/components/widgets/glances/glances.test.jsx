@@ -183,4 +183,24 @@ describe("components/widgets/glances", () => {
 
     expect(screen.getByText("1glances.days 00glances.hours")).toBeInTheDocument();
   });
+
+  it("formats v5 uptime seconds as a duration", () => {
+    useSWR.mockReturnValue({
+      data: {
+        cpu: { total: 1 },
+        load: { min15: 1 },
+        mem: { available: 1, total: 1, percent: 1 },
+        fs: [],
+        sensors: [],
+        uptime: { seconds: 90061 },
+      },
+      error: undefined,
+    });
+
+    renderWithProviders(<Glances options={{ uptime: true, url: "http://glances" }} />, {
+      settings: { target: "_self" },
+    });
+
+    expect(screen.getByText("90061")).toBeInTheDocument();
+  });
 });

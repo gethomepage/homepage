@@ -15,11 +15,14 @@ const ChartDual = dynamic(() => import("../components/chart_dual"), { ssr: false
 const defaultPointsLimit = 15;
 const defaultInterval = 1000;
 
+// Glances 5 already reports per-second rates
+const perSecond = (item, key, widgetVersion) => (widgetVersion === 5 ? item[key] : item[key] / item.time_since_update);
+
 export default function Component({ service }) {
   const { t } = useTranslation();
   const { widget } = service;
   const { chart, refreshInterval = defaultInterval, pointsLimit = defaultPointsLimit, version = 3 } = widget;
-  const apiVersion = parseVersionForUrl(version, 3);
+  const widgetVersion = parseVersionForUrl(version, 3);
   const [, diskName] = widget.metric.split(":");
 
   const [dataPoints, addDataPoint] = useDataPoints(pointsLimit, {
@@ -40,7 +43,7 @@ export default function Component({ service }) {
 
   const { data, error } = useWidgetAPI(
     service.widget,
-    `${apiVersion}/diskio`,
+    `${widgetVersion}/diskio`,
     {
       refreshInterval: Math.max(defaultInterval, refreshInterval),
     },
@@ -49,8 +52,8 @@ export default function Component({ service }) {
 
   const calculateRates = (d) =>
     d.map((item) => ({
-      a: item.read_bytes / item.time_since_update,
-      b: item.write_bytes / item.time_since_update,
+      a: perSecond(item, "read_bytes", widgetVersion),
+      b: perSecond(item, "write_bytes", widgetVersion),
     }));
 
   if (error || (data && data.error)) {
@@ -89,7 +92,7 @@ export default function Component({ service }) {
           label={[t("glances.read"), t("glances.write")]}
           max={diskData.critical}
           formatter={(value) =>
-            t("common.bitrate", {
+            t("common.byterate", {
               value,
             })
           }
@@ -99,13 +102,13 @@ export default function Component({ service }) {
       {currentRate && !error && (
         <Block position={chart ? "bottom-3 left-3" : "bottom-3 right-3"}>
           <div className="text-xs opacity-50 text-right">
-            {t("common.bitrate", {
+            {t("common.byterate", {
               value: currentRate.a,
             })}{" "}
             {t("glances.read")}
           </div>
           <div className="text-xs opacity-50 text-right">
-            {t("common.bitrate", {
+            {t("common.byterate", {
               value: currentRate.b,
             })}{" "}
             {t("glances.write")}
@@ -115,7 +118,7 @@ export default function Component({ service }) {
 
       <Block position={chart ? "bottom-3 right-3" : "bottom-3 left-3"}>
         <div className="text-xs opacity-75">
-          {t("common.bitrate", {
+          {t("common.byterate", {
             value: currentRate.a + currentRate.b,
           })}
         </div>

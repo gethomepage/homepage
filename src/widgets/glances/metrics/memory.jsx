@@ -20,7 +20,7 @@ export default function Component({ service }) {
   const { widget } = service;
   const { chart } = widget;
   const { refreshInterval = defaultInterval(chart), pointsLimit = defaultPointsLimit, version = 3 } = widget;
-  const apiVersion = parseVersionForUrl(version, 3);
+  const widgetVersion = parseVersionForUrl(version, 3);
 
   const [dataPoints, addDataPoint] = useDataPoints(pointsLimit, { a: 0, b: 0 });
 
@@ -33,7 +33,7 @@ export default function Component({ service }) {
 
   const { data, error } = useWidgetAPI(
     service.widget,
-    `${apiVersion}/mem`,
+    `${widgetVersion}/mem`,
     {
       refreshInterval: Math.max(defaultInterval(chart), refreshInterval),
     },

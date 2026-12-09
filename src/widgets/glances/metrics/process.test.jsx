@@ -35,4 +35,17 @@ describe("widgets/glances/metrics/process", () => {
     expect(screen.queryByText("second")).not.toBeInTheDocument();
     expect(data).toHaveLength(2);
   });
+
+  it("reads rss memory on newer versions", () => {
+    useWidgetAPI.mockReturnValue({
+      data: [{ pid: 1, status: "R", name: "first", cpu_percent: 1, memory_info: { rss: 300, data: 999 } }],
+      error: undefined,
+    });
+
+    renderWithProviders(<Component service={{ widget: { chart: false, version: 5 } }} />, {
+      settings: { hideErrors: false },
+    });
+
+    expect(screen.getByText("300")).toBeInTheDocument();
+  });
 });

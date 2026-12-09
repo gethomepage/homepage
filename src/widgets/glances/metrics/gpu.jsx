@@ -19,7 +19,7 @@ export default function Component({ service }) {
   const { t } = useTranslation();
   const { widget } = service;
   const { chart, refreshInterval = defaultInterval, pointsLimit = defaultPointsLimit, version = 3 } = widget;
-  const apiVersion = parseVersionForUrl(version, 3);
+  const widgetVersion = parseVersionForUrl(version, 3);
   const [, gpuName] = widget.metric.split(":");
 
   const [dataPoints, addDataPoint] = useDataPoints(pointsLimit, { a: 0, b: 0 });
@@ -27,7 +27,7 @@ export default function Component({ service }) {
   const handleData = useCallback(
     (newData) => {
       if (!newData?.error) {
-        const gpuData = newData.find((item) => item[item.key] == gpuName);
+        const gpuData = newData.find((item) => item.gpu_id == gpuName);
         if (gpuData) addDataPoint({ a: gpuData.mem, b: gpuData.proc });
       }
     },
@@ -36,7 +36,7 @@ export default function Component({ service }) {
 
   const { data, error } = useWidgetAPI(
     widget,
-    `${apiVersion}/gpu`,
+    `${widgetVersion}/gpu`,
     {
       refreshInterval: Math.max(defaultInterval, refreshInterval),
     },
@@ -56,7 +56,7 @@ export default function Component({ service }) {
     );
   }
 
-  const gpuData = data.find((item) => item[item.key] == gpuName);
+  const gpuData = data.find((item) => item.gpu_id == gpuName);
 
   if (!gpuData) {
     return (

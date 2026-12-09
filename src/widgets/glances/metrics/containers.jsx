@@ -20,12 +20,12 @@ export default function Component({ service }) {
   const { t } = useTranslation();
   const { widget } = service;
   const { chart, refreshInterval = defaultInterval, version = 3 } = widget;
-  const apiVersion = parseVersionForUrl(version, 3);
+  const widgetVersion = parseVersionForUrl(version, 3);
 
-  const idKey = apiVersion === 3 ? "Id" : "id";
-  const statusKey = apiVersion === 3 ? "Status" : "status";
+  const idKey = widgetVersion === 3 ? "Id" : "id";
+  const statusKey = widgetVersion === 3 ? "Status" : "status";
 
-  const { data, error } = useWidgetAPI(service.widget, `${apiVersion}/containers`, {
+  const { data, error } = useWidgetAPI(service.widget, `${widgetVersion}/containers`, {
     refreshInterval: Math.max(defaultInterval, refreshInterval),
   });
 
@@ -69,7 +69,8 @@ export default function Component({ service }) {
                 <div className="opacity-25 w-14 text-right">{item.cpu_percent.toFixed(1)}%</div>
                 <div className="opacity-25 w-14 text-right">
                   {t("common.bytes", {
-                    value: item.memory.usage - item.memory.inactive_file,
+                    value:
+                      widgetVersion === 5 ? item.memory_usage_no_cache : item.memory.usage - item.memory.inactive_file,
                     maximumFractionDigits: 0,
                   })}
                 </div>

@@ -20,4 +20,30 @@ describe("widgets/glances/metrics/net", () => {
     );
     expect(screen.getByText("-")).toBeInTheDocument();
   });
+
+  it("divides v4 deltas by time_since_update", () => {
+    useWidgetAPI.mockReturnValue({
+      data: [{ interface_name: "eth0", bytes_recv: 100, bytes_sent: 50, time_since_update: 2 }],
+      error: undefined,
+    });
+    renderWithProviders(
+      <Component service={{ widget: { chart: false, version: 4, pointsLimit: 3, metric: "net:eth0" } }} />,
+      { settings: { hideErrors: false } },
+    );
+    expect(screen.getByText("400 docker.rx")).toBeInTheDocument();
+    expect(screen.getByText("200 docker.tx")).toBeInTheDocument();
+  });
+
+  it("uses v5 per-second rates as-is", () => {
+    useWidgetAPI.mockReturnValue({
+      data: [{ interface_name: "eth0", bytes_recv: 100, bytes_sent: 50 }],
+      error: undefined,
+    });
+    renderWithProviders(
+      <Component service={{ widget: { chart: false, version: 5, pointsLimit: 3, metric: "net:eth0" } }} />,
+      { settings: { hideErrors: false } },
+    );
+    expect(screen.getByText("800 docker.rx")).toBeInTheDocument();
+    expect(screen.getByText("400 docker.tx")).toBeInTheDocument();
+  });
 });

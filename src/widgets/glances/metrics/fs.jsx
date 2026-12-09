@@ -12,11 +12,11 @@ export default function Component({ service }) {
   const { t } = useTranslation();
   const { widget } = service;
   const { chart, refreshInterval = defaultInterval, version = 3 } = widget;
-  const apiVersion = parseVersionForUrl(version, 3);
+  const widgetVersion = parseVersionForUrl(version, 3);
   const [, fsName] = widget.metric.split("fs:");
   const diskUnits = widget.diskUnits === "bbytes" ? "common.bbytes" : "common.bytes";
 
-  const { data, error } = useWidgetAPI(widget, `${apiVersion}/fs`, {
+  const { data, error } = useWidgetAPI(widget, `${widgetVersion}/fs`, {
     refreshInterval: Math.max(defaultInterval, refreshInterval),
   });
 
@@ -32,7 +32,7 @@ export default function Component({ service }) {
     );
   }
 
-  const fsData = data.find((item) => item[item.key] === fsName);
+  const fsData = data.find((item) => item.mnt_point === fsName);
 
   if (!fsData) {
     return (
