@@ -264,7 +264,7 @@
         "upload": "Wysyłanie",
         "leech": "Leech",
         "seed": "Seed",
-        "complete": "Complete"
+        "complete": "Ukończone"
     },
     "qui": {
         "leech": "Leech",
@@ -492,7 +492,8 @@
         "version": "Wersja",
         "status": "Status",
         "up": "Online",
-        "down": "Offline"
+        "down": "Offline",
+        "latency": "Opóźnienie"
     },
     "miniflux": {
         "read": "Przeczytane",

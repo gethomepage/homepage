@@ -264,17 +264,17 @@
         "upload": "Envoi",
         "leech": "En téléchargement",
         "seed": "En partage",
-        "complete": "Complete"
+        "complete": "Terminé"
     },
     "qui": {
         "leech": "En téléchargement",
-        "download": "Téléchargement",
+        "download": "Réception",
         "seed": "En partage",
-        "upload": "Téléverser",
+        "upload": "Envoi",
         "total": "Total",
         "errored": "Erreur",
         "ratio": "Ratio",
-        "freeSpace": "Gratuit"
+        "freeSpace": "Libre"
     },
     "qnap": {
         "cpuUsage": "Utilisation CPU",
@@ -492,7 +492,8 @@
         "version": "Version",
         "status": "Statut",
         "up": "En ligne",
-        "down": "Hors ligne"
+        "down": "Hors ligne",
+        "latency": "Latence"
     },
     "miniflux": {
         "read": "Lu",

@@ -492,7 +492,8 @@
         "version": "Versione",
         "status": "Stato",
         "up": "Online",
-        "down": "Disconnesso"
+        "down": "Disconnesso",
+        "latency": "Latency"
     },
     "miniflux": {
         "read": "Letti",

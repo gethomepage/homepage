@@ -22,15 +22,15 @@
     },
     "auth": {
         "signout": "Odjavi se",
-        "loginRequired": "Login Required",
-        "loginDescription": "Login to view your dashboard.",
-        "signIn": "Sign in",
-        "password": "Password",
-        "loginVia": "Login via {{provider}}",
-        "redirecting": "Redirecting to {{provider}}",
-        "invalidPassword": "Invalid password. Please try again.",
-        "authenticationError": "Authentication error",
-        "authenticationErrorDescription": "Auth is disabled or misconfigured."
+        "loginRequired": "Potrebna je prijava",
+        "loginDescription": "Prijavi se za pregled svoje nadzorne ploče.",
+        "signIn": "Prijavi se",
+        "password": "Lozinka",
+        "loginVia": "Prijavi se putem {{provider}}",
+        "redirecting": "Preusmjeravanje na {{provider}}",
+        "invalidPassword": "Neispravna lozinka. Pokušaj ponovo.",
+        "authenticationError": "Greška autentifikacije",
+        "authenticationErrorDescription": "Autentifikacija je deaktivirana ili pogrešno konfigurirana."
     },
     "widget": {
         "missing_type": "Nedostajuća vrsta widgeta: {{type}}",
@@ -369,9 +369,9 @@
         "running": "Pokrenuto",
         "stopped": "Prekinuto",
         "total": "Ukupno",
-        "applications": "Applications",
-        "services": "Services",
-        "namespaces": "Namespaces"
+        "applications": "Aplikacije",
+        "services": "Usluge",
+        "namespaces": "Imenski prostori"
     },
     "suwayomi": {
         "download": "Preuzeto",
@@ -492,7 +492,8 @@
         "version": "Verzija",
         "status": "Stanje",
         "up": "Online",
-        "down": "Offline"
+        "down": "Offline",
+        "latency": "Kašnjenje"
     },
     "miniflux": {
         "read": "Pročitano",
@@ -1003,8 +1004,8 @@
     },
     "netbird": {
         "online": "Online Peers",
-        "users": "Users",
-        "login_expired": "Login Expired"
+        "users": "Korisnici",
+        "login_expired": "Prijava je istekla"
     },
     "netdata": {
         "warnings": "Upozorenja",
@@ -1149,9 +1150,9 @@
         "load": "Load",
         "gpu": "GPU",
         "uptime": "Uptime",
-        "services": "Services",
-        "updates": "Updates",
-        "battery": "Battery",
+        "services": "Usluge",
+        "updates": "Nove verzije",
+        "battery": "Baterija",
         "agent": "Agent"
     },
     "argocd": {

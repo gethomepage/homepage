@@ -86,13 +86,13 @@
         "no_data": "저장소 데이터 없음"
     },
     "duplicati": {
-        "jobs": "Jobs",
-        "stored": "Stored",
-        "lastBackup": "Last Run",
-        "nextRun": "Next Run",
-        "running": "Running",
-        "warnings": "Warnings",
-        "errors": "Errors"
+        "jobs": "작업",
+        "stored": "저장 용량",
+        "lastBackup": "마지막 실행",
+        "nextRun": "다음 실행",
+        "running": "실행 중",
+        "warnings": "경고",
+        "errors": "오류"
     },
     "docker": {
         "rx": "수신",
@@ -100,7 +100,7 @@
         "mem": "메모리",
         "cpu": "CPU",
         "running": "실행 중",
-        "offline": "중지",
+        "offline": "오프라인",
         "error": "오류",
         "unknown": "알 수 없음",
         "healthy": "정상",
@@ -108,12 +108,12 @@
         "unhealthy": "비정상",
         "not_found": "찾을 수 없음",
         "exited": "종료됨",
-        "partial": "부분적",
-        "created": "Created",
-        "paused": "Paused",
-        "restarting": "Restarting",
-        "removing": "Removing",
-        "dead": "Dead"
+        "partial": "일부 실행",
+        "created": "생성됨",
+        "paused": "일시 중지됨",
+        "restarting": "재시작 중",
+        "removing": "제거 중",
+        "dead": "작동 불가"
     },
     "ping": {
         "error": "오류",
@@ -206,7 +206,7 @@
         "diffsDetected": "변경 감지됨"
     },
     "channelsdvrserver": {
-        "shows": "보기",
+        "shows": "시리즈",
         "recordings": "녹화",
         "scheduled": "예약됨",
         "passes": "패스"
@@ -264,17 +264,17 @@
         "upload": "업로드",
         "leech": "리치",
         "seed": "시드",
-        "complete": "Complete"
+        "complete": "완료"
     },
     "qui": {
-        "leech": "Leech",
-        "download": "Download",
-        "seed": "Seed",
-        "upload": "Upload",
-        "total": "Total",
-        "errored": "Errored",
-        "ratio": "Ratio",
-        "freeSpace": "Free"
+        "leech": "리치",
+        "download": "다운로드",
+        "seed": "시드",
+        "upload": "업로드",
+        "total": "전체",
+        "errored": "오류",
+        "ratio": "공유 비율",
+        "freeSpace": "남은 용량"
     },
     "qnap": {
         "cpuUsage": "CPU 사용량",
@@ -369,9 +369,9 @@
         "running": "실행 중",
         "stopped": "중지됨",
         "total": "전체",
-        "applications": "Applications",
-        "services": "Services",
-        "namespaces": "Namespaces"
+        "applications": "애플리케이션",
+        "services": "서비스",
+        "namespaces": "네임스페이스"
     },
     "suwayomi": {
         "download": "다운로드됨",
@@ -394,7 +394,7 @@
         "os": "운영체제",
         "created": "생성됨",
         "authorized": "승인됨",
-        "is_external": "Is External",
+        "is_external": "외부 기기",
         "update_available": "새 업데이트 있음",
         "tags": "태그",
         "last_seen": "마지막 접속",
@@ -492,7 +492,8 @@
         "version": "버전",
         "status": "상태",
         "up": "온라인",
-        "down": "오프라인"
+        "down": "오프라인",
+        "latency": "지연 시간"
     },
     "miniflux": {
         "read": "읽음",
@@ -511,9 +512,9 @@
         "vms": "가상머신"
     },
     "pulse": {
-        "nodes": "Nodes",
-        "vms": "VMs",
-        "lxcs": "LXCs"
+        "nodes": "노드",
+        "vms": "가상머신",
+        "lxcs": "LXC"
     },
     "glances": {
         "cpu": "CPU",
@@ -680,10 +681,10 @@
         "total": "전체"
     },
     "pangolin": {
-        "orgs": "Orgs",
-        "sites": "Sites",
-        "resources": "Resources",
-        "targets": "Targets",
+        "orgs": "조직",
+        "sites": "사이트",
+        "resources": "리소스",
+        "targets": "대상",
         "traffic": "트래픽",
         "in": "수신",
         "out": "송신"
@@ -804,7 +805,7 @@
         "processing": "처리 중",
         "processed": "처리됨",
         "time": "시간",
-        "failed": "Failed"
+        "failed": "실패"
     },
     "firefly": {
         "networth": "순자산",
@@ -991,20 +992,20 @@
         "storage": "저장 공간"
     },
     "maintainerr": {
-        "itemsHandled": "Items Handled",
-        "episodesHandled": "Episodes Handled",
-        "moviesHandled": "Movies Handled",
-        "showsHandled": "Shows Handled",
-        "seasonsHandled": "Seasons Handled",
-        "reclaimable": "Reclaimable",
-        "movieReclaimable": "Movie Reclaimable",
-        "showReclaimable": "Show Reclaimable",
-        "totalCapacity": "Total Capacity"
+        "itemsHandled": "처리된 항목",
+        "episodesHandled": "처리된 에피소드",
+        "moviesHandled": "처리된 영화",
+        "showsHandled": "처리된 시리즈",
+        "seasonsHandled": "처리된 시즌",
+        "reclaimable": "확보 가능 용량",
+        "movieReclaimable": "영화 확보 가능",
+        "showReclaimable": "시리즈 확보 가능",
+        "totalCapacity": "전체 용량"
     },
     "netbird": {
-        "online": "Online Peers",
-        "users": "Users",
-        "login_expired": "Login Expired"
+        "online": "온라인 피어",
+        "users": "사용자",
+        "login_expired": "로그인 만료"
     },
     "netdata": {
         "warnings": "경고",
@@ -1017,7 +1018,7 @@
         "message": "메시지",
         "tags": "태그",
         "none": "없음",
-        "min": "Min",
+        "min": "최저",
         "low": "낮음",
         "default": "기본값",
         "high": "높음",
@@ -1145,14 +1146,14 @@
         "memory": "메모리",
         "disk": "디스크",
         "network": "네트워크",
-        "temp": "Temp",
-        "load": "Load",
+        "temp": "온도",
+        "load": "부하",
         "gpu": "GPU",
-        "uptime": "Uptime",
-        "services": "Services",
-        "updates": "Updates",
-        "battery": "Battery",
-        "agent": "Agent"
+        "uptime": "가동 시간",
+        "services": "서비스",
+        "updates": "업데이트",
+        "battery": "배터리",
+        "agent": "에이전트"
     },
     "argocd": {
         "apps": "앱",
@@ -1288,21 +1289,21 @@
         "environment_not_found": "환경 없음"
     },
     "sparkyfitness": {
-        "eaten": "Eaten",
-        "burned": "Burned",
-        "remaining": "Remaining",
-        "steps": "Steps"
+        "eaten": "섭취",
+        "burned": "소모",
+        "remaining": "남음",
+        "steps": "걸음 수"
     },
     "syncthing": {
-        "connected": "Connected",
-        "synced": "Synced",
-        "errors": "Errors",
-        "storage": "Storage"
+        "connected": "연결됨",
+        "synced": "동기화됨",
+        "errors": "오류",
+        "storage": "저장 공간"
     },
     "sportarr": {
-        "wanted": "Wanted",
-        "queued": "Queued",
-        "leagues": "Leagues"
+        "wanted": "요청됨",
+        "queued": "대기열",
+        "leagues": "리그"
     },
     "feed": {
         "noItems": "항목 없음"

@@ -492,7 +492,8 @@
         "version": "Versão",
         "status": "Status",
         "up": "Online",
-        "down": "Desconectado"
+        "down": "Desconectado",
+        "latency": "Latency"
     },
     "miniflux": {
         "read": "Lido",
