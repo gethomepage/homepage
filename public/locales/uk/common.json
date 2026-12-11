@@ -22,15 +22,15 @@
     },
     "auth": {
         "signout": "Вихід",
-        "loginRequired": "Login Required",
-        "loginDescription": "Login to view your dashboard.",
-        "signIn": "Sign in",
-        "password": "Password",
-        "loginVia": "Login via {{provider}}",
-        "redirecting": "Redirecting to {{provider}}",
-        "invalidPassword": "Invalid password. Please try again.",
-        "authenticationError": "Authentication error",
-        "authenticationErrorDescription": "Auth is disabled or misconfigured."
+        "loginRequired": "Необхідно увійти",
+        "loginDescription": "Увійдіть для перегляду вашої панелі керування.",
+        "signIn": "Вхід",
+        "password": "Пароль",
+        "loginVia": "Увійти через {{provider}}",
+        "redirecting": "Перенаправлення до {{provider}}",
+        "invalidPassword": "Неправильний пароль. Будь ласка, спробуйте знову.",
+        "authenticationError": "Помилка аутентифікації",
+        "authenticationErrorDescription": "Авторизація відключена або неправильно налаштована."
     },
     "widget": {
         "missing_type": "Відсутній тип віджета: {{type}}",
@@ -49,7 +49,7 @@
     },
     "search": {
         "placeholder": "Пошук…",
-        "provider": "Search engine: {{name}}",
+        "provider": "Пошукова система: {{name}}",
         "select_provider": "Вибрати пошукову систему"
     },
     "resources": {
@@ -86,12 +86,12 @@
         "no_data": "Дані про сховище недоступні"
     },
     "duplicati": {
-        "jobs": "Jobs",
-        "stored": "Stored",
-        "lastBackup": "Last Run",
-        "nextRun": "Next Run",
-        "running": "Running",
-        "warnings": "Warnings",
+        "jobs": "Задачі",
+        "stored": "Збережено",
+        "lastBackup": "Останній запуск",
+        "nextRun": "Наступний запуск",
+        "running": "Виконується",
+        "warnings": "Попередження",
         "errors": "Помилки"
     },
     "docker": {
@@ -109,11 +109,11 @@
         "not_found": "Не знайдено",
         "exited": "Вийшов",
         "partial": "Частковий",
-        "created": "Created",
-        "paused": "Paused",
-        "restarting": "Restarting",
-        "removing": "Removing",
-        "dead": "Dead"
+        "created": "Створено",
+        "paused": "Призупинено",
+        "restarting": "Перезавантаження",
+        "removing": "Видалення",
+        "dead": "Мертвий"
     },
     "ping": {
         "error": "Помилка",
@@ -264,17 +264,17 @@
         "upload": "Вивантаж.",
         "leech": "Ліч",
         "seed": "Сід",
-        "complete": "Complete"
+        "complete": "Виконано"
     },
     "qui": {
-        "leech": "Leech",
-        "download": "Download",
-        "seed": "Seed",
-        "upload": "Upload",
-        "total": "Total",
-        "errored": "Errored",
-        "ratio": "Ratio",
-        "freeSpace": "Free"
+        "leech": "Лічер",
+        "download": "Завантаження",
+        "seed": "Сід",
+        "upload": "Вивантаження",
+        "total": "Загалом",
+        "errored": "З помилкою",
+        "ratio": "Рейтинг",
+        "freeSpace": "Вільний"
     },
     "qnap": {
         "cpuUsage": "Використання CPU",
@@ -369,9 +369,9 @@
         "running": "Виконання",
         "stopped": "Зупинено",
         "total": "Всього",
-        "applications": "Applications",
-        "services": "Services",
-        "namespaces": "Namespaces"
+        "applications": "Застосунки",
+        "services": "Сервіси",
+        "namespaces": "Простори імен"
     },
     "suwayomi": {
         "download": "Завантажено",
@@ -492,7 +492,8 @@
         "version": "Версія",
         "status": "Стан",
         "up": "Онлайн",
-        "down": "Офлайн"
+        "down": "Офлайн",
+        "latency": "Затримка"
     },
     "miniflux": {
         "read": "Прочитано",
@@ -502,7 +503,7 @@
         "users": "Користувачі",
         "loginsLast24H": "Вхід (протягом доби)",
         "failedLoginsLast24H": "Невдалі входи (протягом доби)",
-        "authorizationsLast24H": "Auths (24h)"
+        "authorizationsLast24H": "Входи (24г)"
     },
     "proxmox": {
         "mem": "Пам'ять",
@@ -804,7 +805,7 @@
         "processing": "Обробка",
         "processed": "Оброблено",
         "time": "Час",
-        "failed": "Failed"
+        "failed": "Невдало"
     },
     "firefly": {
         "networth": "Чисті Активи",
@@ -887,9 +888,9 @@
         "books": "Книжки",
         "authors": "Автори",
         "series": "Серії",
-        "storage": "Storage",
-        "reading": "Reading",
-        "finished": "Finished"
+        "storage": "Сховище",
+        "reading": "Читаю",
+        "finished": "Завершено"
     },
     "jdownloader": {
         "downloadCount": "Черга",
@@ -991,20 +992,20 @@
         "storage": "Сховище"
     },
     "maintainerr": {
-        "itemsHandled": "Items Handled",
-        "episodesHandled": "Episodes Handled",
-        "moviesHandled": "Movies Handled",
-        "showsHandled": "Shows Handled",
-        "seasonsHandled": "Seasons Handled",
-        "reclaimable": "Reclaimable",
-        "movieReclaimable": "Movie Reclaimable",
-        "showReclaimable": "Show Reclaimable",
-        "totalCapacity": "Total Capacity"
+        "itemsHandled": "Оброблені елементи",
+        "episodesHandled": "Оброблено епізодів",
+        "moviesHandled": "Оброблено фільмів",
+        "showsHandled": "Оброблено шоу",
+        "seasonsHandled": "Оброблено сезонів",
+        "reclaimable": "Повторно доступне",
+        "movieReclaimable": "Кіно повторно доступне",
+        "showReclaimable": "Шоу повторно доступне",
+        "totalCapacity": "Загальна ємність"
     },
     "netbird": {
-        "online": "Online Peers",
-        "users": "Users",
-        "login_expired": "Login Expired"
+        "online": "Онлайн учасники",
+        "users": "Користувачі",
+        "login_expired": "Вхід прострочений"
     },
     "netdata": {
         "warnings": "Попередження",
@@ -1145,14 +1146,14 @@
         "memory": "Пам'ять",
         "disk": "Диск",
         "network": "МЕРЕЖА",
-        "temp": "Temp",
-        "load": "Load",
-        "gpu": "GPU",
-        "uptime": "Uptime",
-        "services": "Services",
-        "updates": "Updates",
-        "battery": "Battery",
-        "agent": "Agent"
+        "temp": "Температура",
+        "load": "Навантаження",
+        "gpu": "Графічний процесор",
+        "uptime": "Аптайм",
+        "services": "Сервіси",
+        "updates": "Оновлення",
+        "battery": "Батарея",
+        "agent": "Агент"
     },
     "argocd": {
         "apps": "Додатки",
@@ -1294,14 +1295,14 @@
         "steps": "Кроки"
     },
     "syncthing": {
-        "connected": "Connected",
-        "synced": "Synced",
-        "errors": "Errors",
-        "storage": "Storage"
+        "connected": "Підключено",
+        "synced": "Синхронізовано",
+        "errors": "Помилки",
+        "storage": "Сховище"
     },
     "sportarr": {
-        "wanted": "Wanted",
-        "queued": "Queued",
+        "wanted": "У бажаних",
+        "queued": "У черзі",
         "leagues": "Ліги"
     },
     "feed": {
