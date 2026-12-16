@@ -36,7 +36,7 @@ const req = { query: { group: "g", service: "svc", index: "0" } };
 
 const json = (body, status = 200) => [status, "application/json", Buffer.from(JSON.stringify(body))];
 const tokens = (n) => ({ accessToken: `access${n}`, refreshToken: `refresh${n}` });
-const summary = { totalBooks: 10, totalAuthors: 4, totalSeries: 2, totalStorageBytes: 2048 };
+const summary = { books: 10, authors: 4, series: 2, storageBytes: 2048 };
 const userSummary = { inProgressBooks: 1, completedBooks: 3 };
 
 describe("widgets/bookorbit/proxy", () => {
@@ -69,7 +69,7 @@ describe("widgets/bookorbit/proxy", () => {
     expect(JSON.parse(httpProxy.mock.calls[0][1].body)).toEqual(
       expect.objectContaining({ username: "u", password: "p", clientKind: "native" }),
     );
-    expect(httpProxy.mock.calls[1][0].toString()).toBe("http://bookorbit/api/v1/statistics/summary");
+    expect(httpProxy.mock.calls[1][0].toString()).toBe("http://bookorbit/api/v1/statistics/library-overview");
     expect(httpProxy.mock.calls[1][1].headers.Authorization).toBe("Bearer access1");
     expect(res.statusCode).toBe(200);
     expect(res.body).toEqual({ books: 10, authors: 4, series: 2, storage: 2048, reading: 1, finished: 3 });
