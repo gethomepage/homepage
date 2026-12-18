@@ -29,7 +29,7 @@ function generateStreamTitle(session, enableUser, showEpisodeNumber) {
   let stream_title = "";
   const { mediaType, mediaTitle, showTitle, seasonNumber, episodeNumber, username } = session;
 
-  if (mediaType === "episode" && showEpisodeNumber) {
+  if (mediaType === "episode" && showEpisodeNumber && seasonNumber != null && episodeNumber != null) {
     const season_str = `S${seasonNumber.toString().padStart(2, "0")}`;
     const episode_str = `E${episodeNumber.toString().padStart(2, "0")}`;
     stream_title = `${showTitle}: ${season_str} · ${episode_str} - ${mediaTitle}`;
