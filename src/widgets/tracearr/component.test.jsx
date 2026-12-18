@@ -388,4 +388,50 @@ describe("widgets/tracearr/component", () => {
     expect(screen.getByText("tracearr.streams")).toBeInTheDocument();
     expect(screen.getByText("Inception")).toBeInTheDocument();
   });
+
+  it("handles null episode number gracefully", () => {
+    useWidgetAPI.mockReturnValue({
+      data: {
+        data: [
+          {
+            id: "00000000-0000-0000-0000-000000000001",
+            serverId: "00000000-0000-0000-0000-000000000002",
+            serverName: "Media Server",
+            username: "redacted-user",
+            mediaTitle: "Episode Title",
+            mediaType: "episode",
+            showTitle: "Example Daily Show",
+            seasonNumber: 67,
+            episodeNumber: null,
+            year: 1960,
+            durationMs: 1342000,
+            state: "playing",
+            progressMs: 795084,
+            isTranscode: true,
+            videoDecision: "transcode",
+            audioDecision: "copy",
+            bitrate: 1311,
+          },
+        ],
+        summary: {
+          total: 1,
+          transcodes: 1,
+          audioTranscodes: 0,
+          directStreams: 0,
+          directPlays: 0,
+          totalBitrate: "1.3 Mbps",
+        },
+      },
+      error: undefined,
+    });
+
+    renderWithProviders(
+      <Component
+        service={{ widget: { type: "tracearr", showEpisodeNumber: true, expandOneStreamToTwoRows: false } }}
+      />,
+      { settings: { hideErrors: false } },
+    );
+
+    expect(screen.getByText("Example Daily Show - Episode Title")).toBeInTheDocument();
+  });
 });
