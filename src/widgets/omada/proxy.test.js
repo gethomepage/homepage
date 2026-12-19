@@ -45,7 +45,12 @@ describe("widgets/omada/proxy", () => {
     cache._reset();
   });
 
-  it("fetches controller info, logs in, selects site, and returns overview stats (v4)", async () => {
+  it.each([
+    ["4.5.6", "/api/v2/sites?token=t&currentPage=1&currentPageSize=1000"],
+    ["6.3.0", "/cid/api/v2/sites?token=t&currentPage=1&currentPageSize=1000"],
+    ["6.4.0.53", "/cid/api/v2/user/sites?currentPage=1&currentPageSize=100"],
+    ["6.10.0", "/cid/api/v2/user/sites?currentPage=1&currentPageSize=100"],
+  ])("logs in, selects a site, and returns overview stats for controller %s", async (controllerVer, sitesPath) => {
     getServiceWidget.mockResolvedValue({
       url: "http://omada",
       username: "u",
@@ -55,11 +60,7 @@ describe("widgets/omada/proxy", () => {
 
     httpProxy
       // controller info
-      .mockResolvedValueOnce([
-        200,
-        "application/json",
-        JSON.stringify({ result: { omadacId: "cid", controllerVer: "4.5.6" } }),
-      ])
+      .mockResolvedValueOnce([200, "application/json", JSON.stringify({ result: { omadacId: "cid", controllerVer } })])
       // login
       .mockResolvedValueOnce([
         200,
@@ -71,7 +72,7 @@ describe("widgets/omada/proxy", () => {
       .mockResolvedValueOnce([
         200,
         "application/json",
-        JSON.stringify({ errorCode: 0, result: { data: [{ name: "Default", key: "sitekey" }] } }),
+        JSON.stringify({ errorCode: 0, result: { data: [{ name: "Default", key: "sitekey", id: "siteid" }] } }),
       ])
       // overview diagram
       .mockResolvedValueOnce([
@@ -96,6 +97,10 @@ describe("widgets/omada/proxy", () => {
     await omadaProxyHandler(req, res);
 
     expect(httpProxy).toHaveBeenCalledTimes(5);
+    expect(httpProxy.mock.calls[2][0]).toBe(`http://omada${sitesPath}`);
+    const sitePath = controllerVer.startsWith("4.") ? "/api/v2/sites/sitekey" : "/cid/api/v2/sites/siteid";
+    expect(httpProxy.mock.calls[3][0]).toContain(`${sitePath}/dashboard/overviewDiagram`);
+    expect(httpProxy.mock.calls[4][0]).toContain(`${sitePath}/alerts/num`);
     expect(res.statusCode).toBe(null); // uses res.send directly without setting status
     expect(res.body).toBe(
       JSON.stringify({
@@ -177,7 +182,11 @@ describe("widgets/omada/proxy", () => {
     expect(res.body.error.data).toEqual({ errorCode: 1, msg: "nope" });
   });
 
-  it("returns an error when sites list retrieval fails", async () => {
+  it.each([
+    { errorCode: 2, msg: "bad" },
+    { errorCode: 0, msg: "bad", result: null },
+    { errorCode: -1600, msg: "bad", result: null },
+  ])("returns an error when sites list retrieval fails with $errorCode", async (response) => {
     getServiceWidget.mockResolvedValue({ url: "http://omada", username: "u", password: "p", site: "Default" });
 
     httpProxy
@@ -192,7 +201,7 @@ describe("widgets/omada/proxy", () => {
         Buffer.from(JSON.stringify({ errorCode: 0, result: { token: "t" } })),
         { "set-cookie": ["TPOMADA_SESSIONID=sid; Path=/; HttpOnly"] },
       ])
-      .mockResolvedValueOnce([200, "application/json", JSON.stringify({ errorCode: 2, msg: "bad" })]);
+      .mockResolvedValueOnce([200, "application/json", JSON.stringify(response)]);
 
     const req = { query: { group: "g", service: "svc", index: "0" } };
     const res = createMockRes();

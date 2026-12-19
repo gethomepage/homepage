@@ -104,7 +104,9 @@ export default async function omadaProxyHandler(req, res) {
         controllerVersion = "3.2.x";
       }
 
-      const controllerVersionMajor = parseInt(controllerVersion.split(".")[0], 10);
+      const [controllerVersionMajor, controllerVersionMinor] = controllerVersion
+        .split(".")
+        .map((part) => parseInt(part, 10));
 
       if (![3, 4, 5, 6].includes(controllerVersionMajor)) {
         return res.status(500).json({ error: { message: "Error determining controller version", data } });
@@ -183,7 +185,10 @@ export default async function omadaProxyHandler(req, res) {
               break;
             case 5:
             case 6:
-              sitesUrl = `${url}/${cId}/api/v2/sites?token=${token}&currentPage=1&currentPageSize=1000`;
+              sitesUrl =
+                controllerVersionMajor === 6 && controllerVersionMinor >= 4
+                  ? `${url}/${cId}/api/v2/user/sites?currentPage=1&currentPageSize=100`
+                  : `${url}/${cId}/api/v2/sites?token=${token}&currentPage=1&currentPageSize=1000`;
               break;
             default:
               break;
@@ -198,7 +203,9 @@ export default async function omadaProxyHandler(req, res) {
 
           const sitesResponseData = JSON.parse(data);
 
-          if (status !== 200 || sitesResponseData.errorCode > 0) {
+          const sites =
+            controllerVersionMajor === 3 ? sitesResponseData.result?.siteList : sitesResponseData.result?.data;
+          if (status !== 200 || sitesResponseData.errorCode || !Array.isArray(sites)) {
             logger.debug(`HTTP ${status} getting sites list: ${sitesResponseData.msg}`);
             if (shouldRetryWithFreshSession(status, sitesResponseData, attempt, usedCachedSession)) {
               cache.del(sessionCacheId);
@@ -210,10 +217,7 @@ export default async function omadaProxyHandler(req, res) {
               .json({ error: { message: "Error getting sites list", url, data: sitesResponseData } });
           }
 
-          const site =
-            controllerVersionMajor === 3
-              ? sitesResponseData.result.siteList.find((s) => s.name === widget.site)
-              : sitesResponseData.result.data.find((s) => s.name === widget.site);
+          const site = sites.find((s) => s.name === widget.site);
 
           if (!site) {
             return res
