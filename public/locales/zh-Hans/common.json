@@ -271,7 +271,7 @@
         "download": "Download",
         "seed": "Seed",
         "upload": "Upload",
-        "total": "Total",
+        "total": "总种子数",
         "errored": "Errored",
         "ratio": "Ratio",
         "freeSpace": "Free"
