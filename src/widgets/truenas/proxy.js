@@ -138,13 +138,17 @@ export default async function truenasProxyHandler(req, res, map) {
     const wsUrl = new URL(formatApiCall(widgets[widget.type].wsAPI, { ...widget }));
     const useSecure = wsUrl.protocol === "https:" || Boolean(widget.key); // API key requires secure connection
     wsUrl.protocol = useSecure ? "wss:" : "ws:";
-    const ws = new WebSocket(wsUrl, { rejectUnauthorized: false });
-    await waitForEvent(ws, () => true, { event: "open", parseJson: false }); // wait for open
+    const ws = new WebSocket(wsUrl, { rejectUnauthorized: false, handshakeTimeout: 10000 });
+    // Keep a listener attached for the socket's whole life. waitForEvent removes its own
+    // listener when it times out, and an "error" emitted later (e.g. a TCP connect
+    // timeout to an unreachable host) would otherwise crash the process.
+    ws.on("error", (err) => logger.debug("TrueNAS websocket error after wait: %s", err?.message ?? err));
     try {
+      await waitForEvent(ws, () => true, { event: "open", parseJson: false }); // wait for open
       await authenticate(ws, widget);
       data = await sendMethod(ws, wsMethod);
     } finally {
-      ws.close();
+      ws.terminate();
     }
 
     if (!validateWidgetData(widget, endpoint, data)) {
