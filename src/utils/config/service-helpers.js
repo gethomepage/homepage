@@ -359,9 +359,6 @@ export function cleanServiceGroups(groups) {
           // frigate
           enableRecentEvents,
 
-          // gamedig
-          gameToken,
-
           // arcane, authentik, beszel, glances, immich, komga, mealie, netalertx, pihole, pfsense, speedtest
           version,
 
@@ -609,9 +606,6 @@ export function cleanServiceGroups(groups) {
         }
         if (["dispatcharr"].includes(type)) {
           if (enableActiveStreams) widget.enableActiveStreams = !!JSON.parse(enableActiveStreams);
-        }
-        if (type === "gamedig") {
-          if (gameToken) widget.gameToken = gameToken;
         }
         if (type === "kopia") {
           if (snapshotHost) widget.snapshotHost = snapshotHost;

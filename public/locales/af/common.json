@@ -22,15 +22,15 @@
     },
     "auth": {
         "signout": "Teken uit",
-        "loginRequired": "Login Required",
-        "loginDescription": "Login to view your dashboard.",
-        "signIn": "Sign in",
-        "password": "Password",
-        "loginVia": "Login via {{provider}}",
-        "redirecting": "Redirecting to {{provider}}",
-        "invalidPassword": "Invalid password. Please try again.",
-        "authenticationError": "Authentication error",
-        "authenticationErrorDescription": "Auth is disabled or misconfigured."
+        "loginRequired": "Aanteken Vereis",
+        "loginDescription": "Meld aan om jou kontroleskerm te sien.",
+        "signIn": "Teken In",
+        "password": "Wagwoord",
+        "loginVia": "Meld aan via {{provider}}",
+        "redirecting": "Herlei na {{provider}}",
+        "invalidPassword": "Ongeldige wagwoord. Probeer asseblief weer.",
+        "authenticationError": "Stawingsfout",
+        "authenticationErrorDescription": "Stawing is gedeaktiveer of verkeerd gekonfigureer."
     },
     "widget": {
         "missing_type": "Ontbrekende legstuk-tipe: {{type}}",
@@ -264,17 +264,17 @@
         "upload": "Laai Op",
         "leech": "Seier",
         "seed": "Vul",
-        "complete": "Complete"
+        "complete": "Voltooi"
     },
     "qui": {
-        "leech": "Leech",
-        "download": "Download",
-        "seed": "Seed",
-        "upload": "Upload",
-        "total": "Total",
-        "errored": "Errored",
-        "ratio": "Ratio",
-        "freeSpace": "Free"
+        "leech": "Seier",
+        "download": "Aflaai",
+        "seed": "Vul",
+        "upload": "Oplaai",
+        "total": "Totaal",
+        "errored": "Gefout",
+        "ratio": "Verhouding",
+        "freeSpace": "Beskikbaar"
     },
     "qnap": {
         "cpuUsage": "SVE Gebruik",
@@ -369,9 +369,9 @@
         "running": "Lopend",
         "stopped": "Gestop",
         "total": "Totaal",
-        "applications": "Applications",
-        "services": "Services",
-        "namespaces": "Namespaces"
+        "applications": "Toepassings",
+        "services": "Dienste",
+        "namespaces": "Naamruimte"
     },
     "suwayomi": {
         "download": "Afgelaai",
@@ -493,7 +493,7 @@
         "status": "Status",
         "up": "Aanlyn",
         "down": "Vanlyn af",
-        "latency": "Latency"
+        "latency": "Latensie"
     },
     "miniflux": {
         "read": "Gelees",
@@ -805,7 +805,7 @@
         "processing": "Verwerking",
         "processed": "Verwerk",
         "time": "Tyd",
-        "failed": "Failed"
+        "failed": "Misluk"
     },
     "firefly": {
         "networth": "Netto Waarde",
@@ -885,12 +885,12 @@
         "finished": "Klaar"
     },
     "bookorbit": {
-        "books": "Books",
-        "authors": "Authors",
-        "series": "Series",
-        "storage": "Storage",
-        "reading": "Reading",
-        "finished": "Finished"
+        "books": "Boeke",
+        "authors": "Skrywers",
+        "series": "Reekse",
+        "storage": "Berging",
+        "reading": "Lees",
+        "finished": "Klaar"
     },
     "jdownloader": {
         "downloadCount": "Tou",
@@ -1003,9 +1003,9 @@
         "totalCapacity": "Totale Kapasitieit"
     },
     "netbird": {
-        "online": "Online Peers",
-        "users": "Users",
-        "login_expired": "Login Expired"
+        "online": "Aanlyn Portuurgroeplede",
+        "users": "Gebruikers",
+        "login_expired": "Aanmelding Het Verval"
     },
     "netdata": {
         "warnings": "Waarskuwings",
@@ -1146,12 +1146,12 @@
         "memory": "GEH",
         "disk": "Skyf",
         "network": "NET",
-        "temp": "Temp",
-        "load": "Load",
+        "temp": "Tydelik",
+        "load": "Las",
         "gpu": "GPU",
-        "uptime": "Uptime",
-        "services": "Services",
-        "updates": "Updates",
+        "uptime": "Optyd",
+        "services": "Dienste",
+        "updates": "Opdaterings",
         "battery": "Battery",
         "agent": "Agent"
     },
@@ -1306,6 +1306,6 @@
         "leagues": "Ligas"
     },
     "feed": {
-        "noItems": "No items"
+        "noItems": "Geen items"
     }
 }
