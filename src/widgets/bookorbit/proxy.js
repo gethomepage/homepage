@@ -121,7 +121,8 @@ export default async function bookorbitProxyHandler(req, res) {
     return res.status(400).json({ error: "Missing BookOrbit credentials" });
   }
 
-  const library = await apiCall(widget, "statistics/summary", service);
+  const isV2 = widget.version === 2;
+  const library = await apiCall(widget, isV2 ? "statistics/library-overview" : "statistics/summary", service);
   if (!library.data) {
     return res.status(library.status).json({ error: "Error fetching BookOrbit library statistics" });
   }
@@ -132,10 +133,10 @@ export default async function bookorbitProxyHandler(req, res) {
   }
 
   return res.status(200).json({
-    books: library.data.totalBooks,
-    authors: library.data.totalAuthors,
-    series: library.data.totalSeries,
-    storage: library.data.totalStorageBytes,
+    books: isV2 ? library.data.books : library.data.totalBooks,
+    authors: isV2 ? library.data.authors : library.data.totalAuthors,
+    series: isV2 ? library.data.series : library.data.totalSeries,
+    storage: isV2 ? library.data.storageBytes : library.data.totalStorageBytes,
     reading: reading.data.inProgressBooks,
     finished: reading.data.completedBooks,
   });
