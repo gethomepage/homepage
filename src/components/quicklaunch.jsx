@@ -38,7 +38,7 @@ function getSearchResults({
   if (searchString.trim().length === 0) return [];
 
   const results = servicesAndBookmarks.flatMap((result) => {
-    const abbr = result.abbr?.toLowerCase();
+    const abbr = result.abbr?.toString().toLowerCase();
     const nameMatch = result.name.toLowerCase().includes(searchString) || abbr?.includes(searchString);
     const descriptionMatch = searchDescriptions && result.description?.toLowerCase().includes(searchString);
 
