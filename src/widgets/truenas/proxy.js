@@ -8,13 +8,14 @@ import validateWidgetData from "utils/proxy/validate-widget-data";
 import widgets from "widgets/widgets";
 
 const logger = createLogger("truenasProxyHandler");
+const WS_TIMEOUT_MS = 10000;
 
 function waitForEvent(ws, handler, { event = "message", parseJson = true } = {}) {
   return new Promise((resolve, reject) => {
     const timeout = setTimeout(() => {
       cleanup();
       reject(new Error("TrueNAS websocket wait timed out"));
-    }, 10000);
+    }, WS_TIMEOUT_MS);
 
     const handleEvent = (payload) => {
       try {
@@ -138,13 +139,19 @@ export default async function truenasProxyHandler(req, res, map) {
     const wsUrl = new URL(formatApiCall(widgets[widget.type].wsAPI, { ...widget }));
     const useSecure = wsUrl.protocol === "https:" || Boolean(widget.key); // API key requires secure connection
     wsUrl.protocol = useSecure ? "wss:" : "ws:";
-    const ws = new WebSocket(wsUrl, { rejectUnauthorized: false });
-    await waitForEvent(ws, () => true, { event: "open", parseJson: false }); // wait for open
+    const ws = new WebSocket(wsUrl, { rejectUnauthorized: false, handshakeTimeout: WS_TIMEOUT_MS });
+    // Socket errors can arrive after waitForEvent removes its listener.
+    ws.on("error", (err) => logger.debug("TrueNAS websocket error: %s", err?.message ?? err));
     try {
+      await waitForEvent(ws, () => true, { event: "open", parseJson: false }); // wait for open
       await authenticate(ws, widget);
       data = await sendMethod(ws, wsMethod);
     } finally {
-      ws.close();
+      if (ws.readyState === WebSocket.OPEN) {
+        ws.close();
+      } else {
+        ws.terminate();
+      }
     }
 
     if (!validateWidgetData(widget, endpoint, data)) {
