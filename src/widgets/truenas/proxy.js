@@ -8,13 +8,14 @@ import validateWidgetData from "utils/proxy/validate-widget-data";
 import widgets from "widgets/widgets";
 
 const logger = createLogger("truenasProxyHandler");
+const WS_TIMEOUT_MS = 10000;
 
 function waitForEvent(ws, handler, { event = "message", parseJson = true } = {}) {
   return new Promise((resolve, reject) => {
     const timeout = setTimeout(() => {
       cleanup();
       reject(new Error("TrueNAS websocket wait timed out"));
-    }, 10000);
+    }, WS_TIMEOUT_MS);
 
     const handleEvent = (payload) => {
       try {
@@ -138,7 +139,7 @@ export default async function truenasProxyHandler(req, res, map) {
     const wsUrl = new URL(formatApiCall(widgets[widget.type].wsAPI, { ...widget }));
     const useSecure = wsUrl.protocol === "https:" || Boolean(widget.key); // API key requires secure connection
     wsUrl.protocol = useSecure ? "wss:" : "ws:";
-    const ws = new WebSocket(wsUrl, { rejectUnauthorized: false, handshakeTimeout: 10000 });
+    const ws = new WebSocket(wsUrl, { rejectUnauthorized: false, handshakeTimeout: WS_TIMEOUT_MS });
     // Keep a listener attached for the socket's whole life. waitForEvent removes its own
     // listener when it times out, and an "error" emitted later (e.g. a TCP connect
     // timeout to an unreachable host) would otherwise crash the process.
