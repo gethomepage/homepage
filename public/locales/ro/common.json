@@ -14,23 +14,23 @@
         "date": "{{value, date}}",
         "relativeDate": "{{value, relativeDate}}",
         "duration": "{{value, duration}}",
-        "months": "mo",
-        "days": "d",
-        "hours": "h",
+        "months": "l",
+        "days": "z",
+        "hours": "o",
         "minutes": "m",
         "seconds": "s"
     },
     "auth": {
-        "signout": "Sign out",
-        "loginRequired": "Login Required",
-        "loginDescription": "Login to view your dashboard.",
-        "signIn": "Sign in",
-        "password": "Password",
-        "loginVia": "Login via {{provider}}",
-        "redirecting": "Redirecting to {{provider}}",
-        "invalidPassword": "Invalid password. Please try again.",
-        "authenticationError": "Authentication error",
-        "authenticationErrorDescription": "Auth is disabled or misconfigured."
+        "signout": "Deconectare",
+        "loginRequired": "Autentificare necesară",
+        "loginDescription": "Autentificați-vă pentru a vedea dashboard-ul.",
+        "signIn": "Autentificare",
+        "password": "Parolă",
+        "loginVia": "Autentificare prin {{provider}}",
+        "redirecting": "Se redirecționează spre {{provider}}",
+        "invalidPassword": "Parolă incorectă. Vă rugăm să încercați din nou.",
+        "authenticationError": "Eroare de autentificare",
+        "authenticationErrorDescription": "Autentificare este dezactivată sau configurată greșit."
     },
     "widget": {
         "missing_type": "Lipsește Tipul de Widget: {{type}}",
@@ -49,8 +49,8 @@
     },
     "search": {
         "placeholder": "Caută…",
-        "provider": "Search engine: {{name}}",
-        "select_provider": "Select search engine"
+        "provider": "Motor de căutare: {{name}}",
+        "select_provider": "Alegeți motorul de căutare"
     },
     "resources": {
         "cpu": "Procesor",
@@ -65,7 +65,7 @@
     },
     "unifi": {
         "users": "Utilizatori",
-        "uptime": "Uptime",
+        "uptime": "Timp de funcționare",
         "days": "Zile",
         "wan": "WAN",
         "lan": "LAN",
@@ -77,12 +77,12 @@
         "wlan_users": "Utilizatori WLAN",
         "up": "UP",
         "down": "Oprit",
-        "wait": "Please wait",
+        "wait": "Vă rugăm să așteptați",
         "empty_data": "Starea subsistemului este necunoscut"
     },
     "unifi_drive": {
         "healthy": "Healthy",
-        "degraded": "Degraded",
+        "degraded": "Degradat",
         "no_data": "No storage data available"
     },
     "duplicati": {
@@ -98,7 +98,7 @@
         "rx": "RX",
         "tx": "TX",
         "mem": "MEM",
-        "cpu": "CPU",
+        "cpu": "Procesor",
         "running": "Rulează",
         "offline": "Offline",
         "error": "Eroare",
@@ -110,7 +110,7 @@
         "exited": "Ieşit",
         "partial": "Parțial",
         "created": "Created",
-        "paused": "Paused",
+        "paused": "Pauzat",
         "restarting": "Restarting",
         "removing": "Removing",
         "dead": "Dead"
@@ -148,7 +148,7 @@
         "movies": "Movies",
         "series": "Series",
         "episodes": "Episodes",
-        "songs": "Songs",
+        "songs": "Melodii",
         "albums": "Albums"
     },
     "esphome": {
@@ -186,8 +186,8 @@
         "connectionStatusDisconnected": "Deconectat",
         "connectionStatusConnected": "Conectat",
         "uptime": "Uptime",
-        "maxDown": "Max. Down",
-        "maxUp": "Max. Up",
+        "maxDown": "Descărcare maximă",
+        "maxUp": "Încărcare maximă",
         "down": "Down",
         "up": "Up",
         "received": "Primit",
@@ -223,10 +223,10 @@
         "streams": "Streams",
         "transcodes": "Transcodes",
         "directplay": "Direct Play",
-        "bitrate": "Bitrate"
+        "bitrate": "Rată de biți"
     },
     "omada": {
-        "connectedAp": "Connected APs",
+        "connectedAp": "AP-uri conectate",
         "activeUser": "Dispozitive active",
         "alerts": "Alerte",
         "connectedGateways": "Connected gateways",
@@ -244,18 +244,18 @@
         "tv": "Seriale"
     },
     "sabnzbd": {
-        "rate": "Rate",
+        "rate": "Rată",
         "queue": "Coadă",
         "timeleft": "Timp rămas"
     },
     "rutorrent": {
         "active": "Activ",
-        "upload": "Upload",
-        "download": "Download"
+        "upload": "Încărcare",
+        "download": "Descărcare"
     },
     "transmission": {
-        "download": "Download",
-        "upload": "Upload",
+        "download": "Descărcare",
+        "upload": "Încărcare",
         "leech": "Leech",
         "seed": "Seed"
     },
@@ -399,19 +399,19 @@
         "tags": "Tags",
         "last_seen": "Last Seen",
         "now": "Acum",
-        "years": "{{number}}y",
-        "weeks": "{{number}}w",
-        "days": "{{number}}d",
-        "hours": "{{number}}h",
+        "years": "{{number}}a",
+        "weeks": "{{number}}să",
+        "days": "{{number}}z",
+        "hours": "{{number}}o",
         "minutes": "{{number}}m",
         "seconds": "{{number}}s",
-        "ago": "{{value}} Ago",
-        "true": "Yes",
-        "false": "No"
+        "ago": "Acum {{value}}",
+        "true": "Da",
+        "false": "Nu"
     },
     "technitium": {
-        "totalQueries": "Queries",
-        "totalNoError": "Success",
+        "totalQueries": "Cereri",
+        "totalNoError": "Succes",
         "totalServerFailure": "Failures",
         "totalNxDomain": "NX Domains",
         "totalRefused": "Refuzat",
