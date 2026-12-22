@@ -337,6 +337,16 @@ describe("components/quicklaunch", () => {
     ]);
   });
 
+  it("matches numeric bookmark abbreviations", () => {
+    renderWithProviders(
+      <Wrapper servicesAndBookmarks={[{ name: "Reference", abbr: 42, href: "https://reference.example" }]} />,
+    );
+
+    fireEvent.change(screen.getByPlaceholderText("Search"), { target: { value: "42" } });
+
+    expect(screen.getByRole("listitem")).toHaveTextContent("Reference");
+  });
+
   it("highlights matching description text when searchDescriptions is enabled", async () => {
     renderWithProviders(
       <Wrapper
