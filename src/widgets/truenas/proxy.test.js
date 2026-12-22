@@ -34,10 +34,14 @@ vi.mock("widgets/widgets", () => ({
 
 vi.mock("ws", () => {
   class FakeWebSocket {
+    static OPEN = 1;
+
     constructor(url, options) {
       this.url = url;
       this.options = options;
       this._handlers = new Map();
+      this.readyState = 0;
+      this.closed = false;
       this.terminated = false;
       wsState.sockets.push(this);
     }
@@ -46,7 +50,10 @@ vi.mock("ws", () => {
       set.add(cb);
       this._handlers.set(event, set);
       if (event === "open" && !wsState.unreachable) {
-        queueMicrotask(() => cb());
+        queueMicrotask(() => {
+          this.readyState = FakeWebSocket.OPEN;
+          cb();
+        });
       }
     }
     // Mirrors Node's EventEmitter: an "error" with no listener throws.
@@ -73,7 +80,9 @@ vi.mock("ws", () => {
         set.forEach((cb) => cb(JSON.stringify({ id: msg.id, result })));
       });
     }
-    close() {}
+    close() {
+      this.closed = true;
+    }
     terminate() {
       this.terminated = true;
     }
@@ -108,6 +117,9 @@ describe("widgets/truenas/proxy", () => {
 
     expect(res.statusCode).toBe(200);
     expect(res.body).toEqual({ ok: true });
+    const [ws] = wsState.sockets;
+    expect(ws.closed).toBe(true);
+    expect(ws.terminated).toBe(false);
   });
 
   it("does not throw when the socket errors after the open wait times out", async () => {
@@ -129,6 +141,8 @@ describe("widgets/truenas/proxy", () => {
 
     expect(res.statusCode).toBe(500);
     const [ws] = wsState.sockets;
+    expect(ws.options.handshakeTimeout).toBe(10000);
+    expect(ws.closed).toBe(false);
     expect(ws.terminated).toBe(true);
 
     // A late OS-level connect timeout must not become an uncaught exception.

@@ -143,13 +143,17 @@ export default async function truenasProxyHandler(req, res, map) {
     // Keep a listener attached for the socket's whole life. waitForEvent removes its own
     // listener when it times out, and an "error" emitted later (e.g. a TCP connect
     // timeout to an unreachable host) would otherwise crash the process.
-    ws.on("error", (err) => logger.debug("TrueNAS websocket error after wait: %s", err?.message ?? err));
+    ws.on("error", (err) => logger.debug("TrueNAS websocket error: %s", err?.message ?? err));
     try {
       await waitForEvent(ws, () => true, { event: "open", parseJson: false }); // wait for open
       await authenticate(ws, widget);
       data = await sendMethod(ws, wsMethod);
     } finally {
-      ws.terminate();
+      if (ws.readyState === WebSocket.OPEN) {
+        ws.close();
+      } else {
+        ws.terminate();
+      }
     }
 
     if (!validateWidgetData(widget, endpoint, data)) {
