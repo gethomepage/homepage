@@ -56,7 +56,6 @@ vi.mock("ws", () => {
         });
       }
     }
-    // Mirrors Node's EventEmitter: an "error" with no listener throws.
     emit(event, ...args) {
       const set = this._handlers.get(event);
       if (event === "error" && (!set || set.size === 0)) {
