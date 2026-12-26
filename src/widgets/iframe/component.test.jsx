@@ -1,12 +1,34 @@
 // @vitest-environment jsdom
 
-import { describe, expect, it } from "vitest";
+import { act } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 
 import { renderWithProviders } from "test-utils/render-with-providers";
 
 import Component from "./component";
 
 describe("widgets/iframe/component", () => {
+  it("keeps one refresh timer and clears it when disabled or unmounted", ({ onTestFinished }) => {
+    vi.useFakeTimers();
+    onTestFinished(() => vi.useRealTimers());
+    const frame = (refreshInterval) => (
+      <Component service={{ widget: { name: "desk", src: "about:blank", refreshInterval } }} />
+    );
+    const { container, rerender, unmount } = renderWithProviders(frame(5000));
+    const first = container.querySelector("iframe");
+
+    act(() => vi.advanceTimersByTime(5000));
+    expect(container.querySelector("iframe")).not.toBe(first);
+    expect(vi.getTimerCount()).toBe(1);
+
+    rerender(frame());
+    expect(vi.getTimerCount()).toBe(0);
+    rerender(frame(2000));
+    expect(vi.getTimerCount()).toBe(1);
+    unmount();
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
   it("renders an iframe with the configured src/title and classes", () => {
     const service = {
       widget: {
