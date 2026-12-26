@@ -21,10 +21,10 @@
         "seconds": "s"
     },
     "auth": {
-        "signout": "Sign out",
-        "loginRequired": "Login Required",
-        "loginDescription": "Login to view your dashboard.",
-        "signIn": "Sign in",
+        "signout": "Disconnetti\n",
+        "loginRequired": "Registrazione richiesta",
+        "loginDescription": "Accedi per accedere alla tua dashboard.",
+        "signIn": "Accedi",
         "password": "Password",
         "loginVia": "Login via {{provider}}",
         "redirecting": "Redirecting to {{provider}}",
