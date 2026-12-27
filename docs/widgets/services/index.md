@@ -45,6 +45,7 @@ You can also find a list of all available service widgets in the sidebar navigat
 - [Fileflows](fileflows.md)
 - [Firefly III](firefly.md)
 - [Flood](flood.md)
+- [FluxCD](fluxcd.md)
 - [FreshRSS](freshrss.md)
 - [Frigate](frigate.md)
 - [Fritz!Box](fritzbox.md)

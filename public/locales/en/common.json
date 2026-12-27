@@ -811,6 +811,13 @@
         "networth": "Net Worth",
         "budget": "Budget"
     },
+    "fluxcd": {
+        "kustomizations": "Kustomizations",
+        "helmreleases": "Helm Releases",
+        "ready": "Ready",
+        "notReady": "Not Ready",
+        "suspended": "Suspended"
+    },
     "grafana": {
         "dashboards": "Dashboards",
         "datasources": "Data Sources",

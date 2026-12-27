@@ -23,6 +23,7 @@ vi.mock("utils/config/config", () => ({ getSettings }));
 vi.mock("widgets/widgets", () => ({
   default: {
     coinmarketcap: { api: "{url}/{endpoint}" },
+    fluxcd: { api: "{url}/{endpoint}" },
     gotify: { api: "{url}/{endpoint}" },
     plantit: { api: "{url}/{endpoint}" },
     myspeed: { api: "{url}/{endpoint}" },
@@ -389,6 +390,7 @@ describe("utils/proxy/handlers/credentialed", () => {
       [{ type: "jellystat", url: "http://x", key: "k" }, { "X-API-Token": "k" }],
       [{ type: "tubearchivist", url: "http://x", key: "k" }, { Authorization: "Token k" }],
       [{ type: "miniflux", url: "http://x", key: "k" }, { "X-Auth-Token": "k" }],
+      [{ type: "fluxcd", url: "http://x", key: "k" }, { Authorization: "Bearer k" }],
       [{ type: "trilium", url: "http://x", key: "k" }, { Authorization: "k" }],
       [{ type: "gitlab", url: "http://x", key: "k" }, { "PRIVATE-TOKEN": "k" }],
       [{ type: "speedtest", url: "http://x", key: "k" }, { Authorization: "Bearer k" }],

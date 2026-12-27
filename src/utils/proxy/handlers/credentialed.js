@@ -69,6 +69,7 @@ export default async function credentialedProxyHandler(req, res, map) {
           "pterodactyl",
           "vikunja",
           "firefly",
+          "fluxcd",
         ].includes(widget.type)
       ) {
         headers.Authorization = `Bearer ${widget.key}`;
