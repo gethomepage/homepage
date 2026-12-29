@@ -16,6 +16,7 @@ const nextConfig = {
       },
     ],
     unoptimized: true,
+    maximumDiskCacheSize: 0,
   },
   i18n,
 };
