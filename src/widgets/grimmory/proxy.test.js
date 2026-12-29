@@ -40,36 +40,36 @@ vi.mock("memory-cache", () => ({
 
 vi.mock("widgets/widgets", () => ({
   default: {
-    booklore: {
+    grimmory: {
       api: "{url}/{endpoint}",
     },
   },
 }));
 
-import bookloreProxyHandler from "./proxy";
+import grimmoryProxyHandler from "./proxy";
 
-describe("widgets/booklore/proxy", () => {
+describe("widgets/grimmory/proxy", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     cache._reset();
   });
 
-  it("returns 400 when Booklore credentials are missing", async () => {
-    getServiceWidget.mockResolvedValue({ type: "booklore", url: "http://booklore" });
+  it("returns 400 when Grimmory credentials are missing", async () => {
+    getServiceWidget.mockResolvedValue({ type: "grimmory", url: "http://grimmory" });
 
     const req = { query: { group: "g", service: "svc", index: "0" } };
     const res = createMockRes();
 
-    await bookloreProxyHandler(req, res);
+    await grimmoryProxyHandler(req, res);
 
     expect(res.statusCode).toBe(400);
-    expect(res.body).toEqual({ error: "Missing Booklore credentials" });
+    expect(res.body).toEqual({ error: "Missing Grimmory credentials" });
   });
 
   it("logs in and summarizes libraries and book statuses", async () => {
     getServiceWidget.mockResolvedValue({
-      type: "booklore",
-      url: "http://booklore",
+      type: "grimmory",
+      url: "http://grimmory",
       username: "u",
       password: "p",
     });
@@ -84,7 +84,7 @@ describe("widgets/booklore/proxy", () => {
     const req = { query: { group: "g", service: "svc", index: "0" } };
     const res = createMockRes();
 
-    await bookloreProxyHandler(req, res);
+    await grimmoryProxyHandler(req, res);
 
     expect(httpProxy).toHaveBeenCalledTimes(3);
     expect(res.statusCode).toBe(200);

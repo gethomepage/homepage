@@ -4,7 +4,7 @@ import { expectWidgetConfigShape } from "test-utils/widget-config";
 
 import widget from "./widget";
 
-describe("booklore widget config", () => {
+describe("grimmory widget config", () => {
   it("exports a valid widget config", () => {
     expectWidgetConfigShape(widget);
   });

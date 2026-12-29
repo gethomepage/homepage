@@ -6,13 +6,13 @@ import { formatApiCall } from "utils/proxy/api-helpers";
 import { httpProxy } from "utils/proxy/http";
 import widgets from "widgets/widgets";
 
-const proxyName = "bookloreProxyHandler";
+const proxyName = "grimmoryProxyHandler";
 const sessionTokenCacheKey = `${proxyName}__sessionToken`;
 const logger = createLogger(proxyName);
 
 async function login(widget, service) {
   if (!widget.username || !widget.password) {
-    logger.debug("Missing credentials for Booklore service '%s'", service);
+    logger.debug("Missing credentials for Grimmory service '%s'", service);
     return { accessToken: false };
   }
 
@@ -32,7 +32,7 @@ async function login(widget, service) {
   });
 
   if (status !== 200) {
-    logger.debug("Booklore login failed for service '%s' with status %d", service, status);
+    logger.debug("Grimmory login failed for service '%s' with status %d", service, status);
     return { accessToken: false };
   }
 
@@ -45,7 +45,7 @@ async function login(widget, service) {
       return { accessToken };
     }
   } catch (e) {
-    logger.error("Unable to login to Booklore API: %s", e);
+    logger.error("Unable to login to Grimmory API: %s", e);
   }
 
   return { accessToken: false };
@@ -75,7 +75,7 @@ async function apiCall(widget, endpoint, service) {
   });
 
   if (status === 401 || status === 403) {
-    logger.debug("Booklore API rejected the request, attempting to obtain new session token");
+    logger.debug("Grimmory API rejected the request, attempting to obtain new session token");
     const refreshedToken = (await login(widget, service)).accessToken;
     if (!refreshedToken) {
       return { status, data: null };
@@ -88,14 +88,14 @@ async function apiCall(widget, endpoint, service) {
   }
 
   if (status !== 200) {
-    logger.error("Error getting data from Booklore: %s status %d. Data: %s", url, status, data);
+    logger.error("Error getting data from Grimmory: %s status %d. Data: %s", url, status, data);
     return { status, data: null };
   }
 
   try {
     return { status, data: JSON.parse(data.toString()) };
   } catch (e) {
-    logger.error("Error parsing Booklore response: %s", e);
+    logger.error("Error parsing Grimmory response: %s", e);
   }
 
   return { status, data: null };
@@ -113,7 +113,7 @@ function summarizeStatuses(books = []) {
   );
 }
 
-export default async function bookloreProxyHandler(req, res) {
+export default async function grimmoryProxyHandler(req, res) {
   const { group, service, index } = req.query;
 
   if (!group || !service) {
@@ -129,8 +129,8 @@ export default async function bookloreProxyHandler(req, res) {
   }
 
   if (!widget.username || !widget.password) {
-    logger.debug("Missing credentials for Booklore widget in service '%s'", service);
-    return res.status(400).json({ error: "Missing Booklore credentials" });
+    logger.debug("Missing credentials for Grimmory widget in service '%s'", service);
+    return res.status(400).json({ error: "Missing Grimmory credentials" });
   }
 
   const { data: librariesData, status: librariesStatus } = await apiCall(widget, "libraries", service);

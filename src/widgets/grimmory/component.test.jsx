@@ -15,7 +15,7 @@ vi.mock("utils/proxy/use-widget-api", () => ({
 
 import Component from "./component";
 
-describe("widgets/booklore/component", () => {
+describe("widgets/grimmory/component", () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });
@@ -23,15 +23,15 @@ describe("widgets/booklore/component", () => {
   it("renders placeholders while loading", () => {
     useWidgetAPI.mockReturnValue({ data: undefined, error: undefined });
 
-    const { container } = renderWithProviders(<Component service={{ widget: { type: "booklore" } }} />, {
+    const { container } = renderWithProviders(<Component service={{ widget: { type: "grimmory" } }} />, {
       settings: { hideErrors: false },
     });
 
     expect(container.querySelectorAll(".service-block")).toHaveLength(4);
-    expect(screen.getByText("booklore.libraries")).toBeInTheDocument();
-    expect(screen.getByText("booklore.books")).toBeInTheDocument();
-    expect(screen.getByText("booklore.reading")).toBeInTheDocument();
-    expect(screen.getByText("booklore.finished")).toBeInTheDocument();
+    expect(screen.getByText("grimmory.libraries")).toBeInTheDocument();
+    expect(screen.getByText("grimmory.books")).toBeInTheDocument();
+    expect(screen.getByText("grimmory.reading")).toBeInTheDocument();
+    expect(screen.getByText("grimmory.finished")).toBeInTheDocument();
   });
 
   it("renders values with nullish fallback defaults", () => {
@@ -40,7 +40,7 @@ describe("widgets/booklore/component", () => {
       error: undefined,
     });
 
-    renderWithProviders(<Component service={{ widget: { type: "booklore" } }} />, { settings: { hideErrors: false } });
+    renderWithProviders(<Component service={{ widget: { type: "grimmory" } }} />, { settings: { hideErrors: false } });
 
     expect(screen.getByText("1")).toBeInTheDocument();
     expect(screen.getByText("2")).toBeInTheDocument();
