@@ -16,6 +16,7 @@ const nextConfig = {
       },
     ],
     unoptimized: true,
+    maximumDiskCacheSize: 0, // see https://github.com/vercel/next.js/issues/102133
   },
   i18n,
 };
