@@ -102,7 +102,7 @@ export default function Monthly({ service, colorVariants, events, showDate, setS
 
   if (weekNumbers.includes(55)) {
     // if we went too far with the weeks, it's the beginning of the year
-    weekNumbers = weekNumbers.map((weekNum) => weekNum - 52);
+    weekNumbers = weekNumbers.map((weekNum) => weekNum - firstWeek.weeksInWeekYear);
   }
 
   const eventsArray = Object.keys(events).map((eventKey) => events[eventKey]);

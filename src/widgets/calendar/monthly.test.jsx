@@ -33,6 +33,24 @@ describe("widgets/calendar/monthly", () => {
     expect(container.textContent).toBe("");
   });
 
+  it("shows January 1 after a 53-week ISO year", () => {
+    const date = DateTime.local(2027, 1, 1);
+    const setShowDate = vi.fn();
+    render(
+      <Monthly
+        service={{ widget: { firstDayInWeek: "sunday" } }}
+        colorVariants={{}}
+        events={{}}
+        showDate={date}
+        setShowDate={setShowDate}
+        currentDate={date}
+      />,
+    );
+
+    fireEvent.click(screen.getAllByRole("button", { name: /^\d+$/ })[5]);
+    expect(setShowDate.mock.calls[0][0].toISODate()).toBe("2027-01-01");
+  });
+
   it("navigates months and renders day events", () => {
     const setShowDate = vi.fn();
     const showDate = DateTime.local(2099, 2, 15).startOf("day");
