@@ -9,7 +9,7 @@ import Component from "./component";
 
 describe("widgets/iframe/component", () => {
   it("keeps one refresh timer and clears it when disabled or unmounted", ({ onTestFinished }) => {
-    vi.useFakeTimers();
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval"] });
     onTestFinished(() => vi.useRealTimers());
     const frame = (refreshInterval) => (
       <Component service={{ widget: { name: "desk", src: "about:blank", refreshInterval } }} />
