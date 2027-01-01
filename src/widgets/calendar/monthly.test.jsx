@@ -68,4 +68,37 @@ describe("widgets/calendar/monthly", () => {
     fireEvent.click(screen.getByRole("button", { name: showDate.toFormat("MMMM y") }));
     expect(setShowDate.mock.calls[2][0].toISODate()).toBe(currentDate.startOf("day").toISODate());
   });
+
+  it.each([
+    ["2027-01-01", "monday", "2026-12-28"],
+    ["2026-12-01", "monday", "2026-11-30"],
+    ["2024-02-01", "monday", "2024-01-29"],
+    ["2027-01-01", "sunday", "2026-12-27"],
+    ["2027-03-01", "monday", "2027-03-01"],
+  ])("renders consecutive calendar days for %s starting on %s", (month, firstDayInWeek, firstDate) => {
+    const setShowDate = vi.fn();
+    const zone = "Europe/Warsaw";
+    const showDate = DateTime.fromISO(month, { zone });
+
+    render(
+      <Monthly
+        service={{ widget: { firstDayInWeek } }}
+        colorVariants={{}}
+        events={{}}
+        showDate={showDate}
+        setShowDate={setShowDate}
+        currentDate={showDate}
+      />,
+    );
+
+    const days = screen.getAllByRole("button", { name: /^\d+$/ });
+    expect(days).toHaveLength(42);
+
+    days.forEach((day) => fireEvent.click(day));
+
+    const start = DateTime.fromISO(firstDate, { zone });
+    const expectedDates = Array.from({ length: 42 }, (_, i) => start.plus({ days: i }).toISODate());
+
+    expect(setShowDate.mock.calls.map(([date]) => date.toISODate())).toEqual(expectedDates);
+  });
 });

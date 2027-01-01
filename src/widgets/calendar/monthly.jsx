@@ -1,15 +1,13 @@
 import classNames from "classnames";
-import { DateTime, Info } from "luxon";
+import { Info } from "luxon";
 import { useTranslation } from "next-i18next/pages";
-import { useMemo } from "react";
 
 import Event, { compareDateTimezone } from "./event";
 
 const cellStyle = "relative w-10 flex items-center justify-center flex-col";
 const monthButton = "pl-6 pr-6 ml-2 mr-2 hover:bg-theme-100/20 dark:hover:bg-white/5 rounded-md cursor-pointer";
 
-export function Day({ weekNumber, weekday, events, colorVariants, showDate, setShowDate, currentDate }) {
-  const cellDate = showDate.set({ weekday, weekNumber, weekYear: showDate.year }).startOf("day");
+export function Day({ cellDate, events, colorVariants, showDate, setShowDate, currentDate }) {
   const filteredEvents = events?.filter((event) => compareDateTimezone(cellDate, event));
 
   const dayStyles = (displayDate) => {
@@ -43,7 +41,6 @@ export function Day({ weekNumber, weekday, events, colorVariants, showDate, setS
 
   return (
     <button
-      key={`day${weekday}${weekNumber}}`}
       type="button"
       className={classNames(dayStyles(cellDate), cellStyle)}
       style={{ width: "14%" }}
@@ -86,24 +83,14 @@ export default function Monthly({ service, colorVariants, events, showDate, setS
     dayNames.push(dayNames.shift());
   }
 
-  const daysInWeek = useMemo(
-    () => [...Array(7).keys()].map((i) => i + dayInWeekId[firstDayInWeekCalendar]),
-    [firstDayInWeekCalendar],
-  );
-
   if (!showDate) {
     return <div className="w-full text-center" />;
   }
 
-  const firstWeek = DateTime.local(showDate.year, showDate.month, 1).setLocale(i18n.language);
-
-  const weekIncrementChange = dayInWeekId[firstDayInWeekCalendar] > firstWeek.weekday ? -1 : 0;
-  let weekNumbers = [...Array(Math.ceil(5) + 1).keys()].map((i) => firstWeek.weekNumber + weekIncrementChange + i);
-
-  if (weekNumbers.includes(55)) {
-    // if we went too far with the weeks, it's the beginning of the year
-    weekNumbers = weekNumbers.map((weekNum) => weekNum - 52);
-  }
+  const firstDay = showDate.startOf("month");
+  const offset = (firstDay.weekday - dayInWeekId[firstDayInWeekCalendar] + 7) % 7;
+  const calendarStart = firstDay.minus({ days: offset });
+  const calendarDays = Array.from({ length: 42 }, (_, i) => calendarStart.plus({ days: i }));
 
   const eventsArray = Object.keys(events).map((eventKey) => events[eventKey]);
   eventsArray.sort((a, b) => a.date - b.date);
@@ -159,20 +146,17 @@ export default function Monthly({ service, colorVariants, events, showDate, setS
             !eventsArray.length && widget?.integrations?.length && "animate-pulse",
           )}
         >
-          {weekNumbers.map((weekNumber) =>
-            daysInWeek.map((dayInWeek) => (
-              <Day
-                key={`week${weekNumber}day${dayInWeek}}`}
-                weekNumber={weekNumber}
-                weekday={dayInWeek}
-                events={eventsArray}
-                colorVariants={colorVariants}
-                showDate={showDate}
-                setShowDate={setShowDate}
-                currentDate={currentDate}
-              />
-            )),
-          )}
+          {calendarDays.map((cellDate) => (
+            <Day
+              key={cellDate.toISODate()}
+              cellDate={cellDate}
+              events={eventsArray}
+              colorVariants={colorVariants}
+              showDate={showDate}
+              setShowDate={setShowDate}
+              currentDate={currentDate}
+            />
+          ))}
         </div>
 
         <div className="flex flex-col">
