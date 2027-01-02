@@ -25,7 +25,7 @@ export async function proxy(req) {
   const { pathname, search } = new URL(req.url);
   const isPublicAuthPath = pathname.startsWith("/api/healthcheck") || pathname === "/api/config/custom.css";
   if (authEnabled && !isPublicAuthPath) {
-    // The MCP API handler authorizes both bearer tokens and Homepage sessions.
+    // The MCP API handler authorizes requests with its dedicated token.
     if (pathname === "/api/mcp") {
       return withPrivateCache(NextResponse.next());
     }
