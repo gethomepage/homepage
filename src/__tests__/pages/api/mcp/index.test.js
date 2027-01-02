@@ -1,11 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const { getServerSession, errorMock } = vi.hoisted(() => ({
-  getServerSession: vi.fn(),
+const { errorMock } = vi.hoisted(() => ({
   errorMock: vi.fn(),
 }));
 
-vi.mock("next-auth/next", () => ({ getServerSession }));
 vi.mock("utils/logger", () => ({ default: () => ({ error: errorMock, warn: vi.fn(), debug: vi.fn() }) }));
 
 function mockResponse() {
@@ -42,7 +40,6 @@ describe("pages/api/mcp", () => {
 
   beforeEach(() => {
     vi.resetModules();
-    getServerSession.mockReset();
     errorMock.mockReset();
     process.env = { ...originalEnv };
   });
@@ -89,20 +86,17 @@ describe("pages/api/mcp", () => {
     );
 
     expect(res.status).toHaveBeenCalledWith(500);
-    expect(getServerSession).not.toHaveBeenCalled();
     expect(errorMock).toHaveBeenCalledWith(expect.stringContaining("at least 32 characters"));
   });
 
-  it("rejects requests when neither Homepage auth nor an MCP token is configured", async () => {
+  it("rejects requests when no MCP token is configured", async () => {
     process.env.HOMEPAGE_MCP_ENABLED = "true";
-    delete process.env.HOMEPAGE_AUTH_ENABLED;
     delete process.env.HOMEPAGE_MCP_TOKEN;
     const handler = await loadHandler();
     const res = mockResponse();
 
     await handler({ method: "POST", headers: {}, body: { jsonrpc: "2.0", id: 1, method: "tools/list" } }, res);
 
-    expect(getServerSession).not.toHaveBeenCalled();
     expect(res.status).toHaveBeenCalledWith(401);
   });
 
@@ -125,36 +119,36 @@ describe("pages/api/mcp", () => {
     expect(res.body.result.tools.length).toBeGreaterThan(0);
   });
 
-  it("allows requests with a NextAuth session when Homepage auth is enabled", async () => {
+  it("rejects a dashboard session without an MCP token", async () => {
     process.env.HOMEPAGE_MCP_ENABLED = "true";
     process.env.HOMEPAGE_AUTH_ENABLED = "true";
-    process.env.HOMEPAGE_AUTH_PASSWORD = "password";
-    process.env.HOMEPAGE_AUTH_SECRET = "rk3Xk9wQ0mVJt7cZbN2yLpA8sHdF4gRuEwTiOaSvBnM=";
-    process.env.HOMEPAGE_EXTERNAL_URL = "https://homepage.example";
-    getServerSession.mockResolvedValueOnce({ user: { name: "Homepage" } });
+    process.env.HOMEPAGE_MCP_TOKEN = "mcp-tok-0123456789abcdefghijklmnopqrstuv";
     const handler = await loadHandler();
     const res = mockResponse();
 
-    await handler({ method: "POST", headers: {}, body: { jsonrpc: "2.0", id: 1, method: "tools/list" } }, res);
+    await handler(
+      {
+        method: "POST",
+        headers: { cookie: "next-auth.session-token=dashboard-session" },
+        body: { jsonrpc: "2.0", id: 1, method: "tools/list" },
+      },
+      res,
+    );
 
-    expect(getServerSession).toHaveBeenCalled();
-    expect(res.status).toHaveBeenCalledWith(200);
-    expect(res.body.result.tools.length).toBeGreaterThan(0);
+    expect(res.status).toHaveBeenCalledWith(401);
   });
 
-  it("rejects requests without a token or session when Homepage auth is enabled", async () => {
+  it("rejects requests without a token when Homepage auth is enabled", async () => {
     process.env.HOMEPAGE_MCP_ENABLED = "true";
     process.env.HOMEPAGE_AUTH_ENABLED = "true";
     process.env.HOMEPAGE_AUTH_PASSWORD = "password";
     process.env.HOMEPAGE_AUTH_SECRET = "rk3Xk9wQ0mVJt7cZbN2yLpA8sHdF4gRuEwTiOaSvBnM=";
     process.env.HOMEPAGE_EXTERNAL_URL = "https://homepage.example";
-    getServerSession.mockResolvedValueOnce(null);
     const handler = await loadHandler();
     const res = mockResponse();
 
     await handler({ method: "POST", headers: {}, body: { jsonrpc: "2.0", id: 1, method: "tools/list" } }, res);
 
-    expect(getServerSession).toHaveBeenCalled();
     expect(res.status).toHaveBeenCalledWith(401);
   });
 
@@ -177,7 +171,6 @@ describe("pages/api/mcp", () => {
       res,
     );
 
-    expect(getServerSession).not.toHaveBeenCalled();
     expect(res.status).toHaveBeenCalledWith(200);
   });
 
@@ -236,7 +229,6 @@ describe("pages/api/mcp", () => {
 
     expect(res.status).toHaveBeenCalledWith(405);
     expect(res.setHeader).toHaveBeenCalledWith("Allow", "POST");
-    expect(getServerSession).not.toHaveBeenCalled();
   });
 
   it("still returns 404 for non-POST requests while disabled", async () => {

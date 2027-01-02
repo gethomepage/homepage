@@ -1,15 +1,6 @@
-import { getServerSession } from "next-auth/next";
-
-import { authOptions } from "pages/api/auth/[...nextauth]";
 import { withAllowedHost } from "utils/auth";
-import { isAuthEnabled } from "utils/env";
 import createLogger from "utils/logger";
 import { handleMcpRequest, mcpEnabled, mcpTokenAuthorized, mcpTokenConfigError } from "utils/mcp/homepage-mcp";
-
-async function hasHomepageSession(req, res) {
-  if (!isAuthEnabled()) return false;
-  return Boolean(await getServerSession(req, res, authOptions));
-}
 
 async function handler(req, res) {
   res.setHeader("Cache-Control", "private, no-store");
@@ -29,7 +20,7 @@ async function handler(req, res) {
     return res.status(500).json({ error: "MCP token is misconfigured. See logs for details." });
   }
 
-  if (!mcpTokenAuthorized(req) && !(await hasHomepageSession(req, res))) {
+  if (!mcpTokenAuthorized(req)) {
     return res.status(401).json({ error: "Unauthorized" });
   }
 
