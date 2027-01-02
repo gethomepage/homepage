@@ -21,16 +21,16 @@
         "seconds": "s"
     },
     "auth": {
-        "signout": "Sign out",
-        "loginRequired": "Login Required",
-        "loginDescription": "Login to view your dashboard.",
-        "signIn": "Sign in",
+        "signout": "Disconnetti\n",
+        "loginRequired": "Registrazione richiesta",
+        "loginDescription": "Accedi per accedere alla tua dashboard.",
+        "signIn": "Accedi",
         "password": "Password",
-        "loginVia": "Login via {{provider}}",
-        "redirecting": "Redirecting to {{provider}}",
-        "invalidPassword": "Invalid password. Please try again.",
-        "authenticationError": "Authentication error",
-        "authenticationErrorDescription": "Auth is disabled or misconfigured."
+        "loginVia": "Accedi tramite {{provider}}",
+        "redirecting": "Reindirizzamento a {{provider}}",
+        "invalidPassword": "Password non valida. Riprova.",
+        "authenticationError": "Errore di autenticazione",
+        "authenticationErrorDescription": "Autenticazione disabilitata o non correttamente configurata."
     },
     "widget": {
         "missing_type": "Tipo del Widget Mancante: {{type}}",
@@ -49,8 +49,8 @@
     },
     "search": {
         "placeholder": "Cerca…",
-        "provider": "Search engine: {{name}}",
-        "select_provider": "Select search engine"
+        "provider": "Motore di ricerca: {{name}}",
+        "select_provider": "Seleziona un motore di ricerca"
     },
     "resources": {
         "cpu": "CPU",

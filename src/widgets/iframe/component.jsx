@@ -8,13 +8,11 @@ export default function Component({ service }) {
   const { widget } = service;
 
   useEffect(() => {
-    if (widget?.refreshInterval) {
-      setInterval(
-        () => setRefreshTimer(refreshTimer + 1),
-        widget?.refreshInterval < 1000 ? 1000 : widget?.refreshInterval,
-      );
-    }
-  }, [refreshTimer, widget?.refreshInterval]);
+    if (!widget?.refreshInterval) return undefined;
+
+    const interval = setInterval(() => setRefreshTimer((timer) => timer + 1), Math.max(1000, widget.refreshInterval));
+    return () => clearInterval(interval);
+  }, [widget?.refreshInterval]);
 
   const scrollingDisableStyle = widget?.allowScrolling === "no" ? { pointerEvents: "none", overflow: "hidden" } : {};
 

@@ -26,9 +26,7 @@ http://your-homepage-instance/api/mcp
 
 ## Authentication
 
-The MCP endpoint requires authentication. Requests from an authenticated Homepage session are allowed when Homepage auth is enabled with `HOMEPAGE_AUTH_ENABLED`.
-
-For MCP clients that cannot use the browser session, set `HOMEPAGE_MCP_TOKEN`. An MCP token is required when Homepage auth is not enabled. The token grants read access to every configured service credential and, with writes enabled, control of `custom.js` (which runs in every browser), so it must be at least 32 characters — generate one with `openssl rand -base64 32`. Homepage refuses MCP requests while a shorter token is configured. Requests can include either of the following headers:
+The MCP endpoint uses `HOMEPAGE_MCP_TOKEN`, separate from dashboard authentication (`HOMEPAGE_AUTH_ENABLED`). Set it to a value of at least 32 characters, for example one generated with `openssl rand -base64 32`. Include the token in either of the following headers:
 
 ```txt
 Authorization: Bearer your-token
